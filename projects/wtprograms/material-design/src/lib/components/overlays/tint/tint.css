@@ -1,0 +1,29 @@
+@layer components {
+  md-tint {
+    color: inherit;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    transform: initial;
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      opacity var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      margin var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+  }
+}
+
+@layer utilities {
+  md-tint {
+    &[focused] {
+      opacity: var(--opacity-state-focus);
+    }
+
+    &[hovered] {
+      opacity: var(--opacity-state-hover);
+    }
+  }
+}

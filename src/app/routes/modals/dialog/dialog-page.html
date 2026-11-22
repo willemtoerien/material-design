@@ -1,0 +1,36 @@
+<app-properties-content>
+  <app-toggle #required>Required</app-toggle>
+
+  <div class="inline-flex items-start gap-4 p-10">
+    <button mdButton (click)="dialog.open()">Open dialog</button>
+    <button mdButton (click)="fullScreenDialog.open()">Open full screen dialog</button>
+  </div>
+
+  <dialog mdDialog #dialog [required]="required.value()">
+    <md-icon mdDialogIcon>restart_alt</md-icon>
+    <md-dialog-headline>Reset settings?</md-dialog-headline>
+    <md-dialog-supporting-text>
+      This will reset your app preferences back to their default settings. This action cannot be
+      undone.
+    </md-dialog-supporting-text>
+    <md-dialog-body>
+      The following will be reset: appearance, notifications, and privacy preferences.
+    </md-dialog-body>
+    <md-dialog-actions>
+      <button mdButton mdDialogDismiss>Cancel</button>
+      <button mdButton mdDialogDismiss>Reset</button>
+    </md-dialog-actions>
+  </dialog>
+
+  <dialog mdDialog #fullScreenDialog [required]="required.value()" [fullScreen]="true">
+    <button mdIconButton mdDialogIcon mdDialogDismiss>close</button>
+    <md-dialog-headline>New event</md-dialog-headline>
+    <md-dialog-body>
+      Full screen dialogs fill the entire screen and contain actions that require a series of tasks
+      to complete.
+    </md-dialog-body>
+    <md-dialog-actions>
+      <button mdButton mdDialogDismiss>Save</button>
+    </md-dialog-actions>
+  </dialog>
+</app-properties-content>

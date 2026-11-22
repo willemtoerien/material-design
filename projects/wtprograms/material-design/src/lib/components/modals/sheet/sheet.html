@@ -1,0 +1,12 @@
+<div class="md-sheet--scrim" (click)="requireAttention$.next($event)"></div>
+<div #container class="md-sheet--container">
+  <div class="md-sheet--header">
+    <div class="md-sheet--headline-container">
+      <ng-content select="[mdSheetIcon]" />
+      <ng-content select="md-sheet-headline" />
+    </div>
+    <ng-content select="md-sheet-supporting-text" />
+  </div>
+  <ng-content select="md-sheet-body, md-navigation" />
+  <ng-content select="md-sheet-actions" />
+</div>

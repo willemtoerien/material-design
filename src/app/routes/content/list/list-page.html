@@ -1,0 +1,132 @@
+<app-properties-content>
+  <app-select #selected [values]="[undefined, true, false]">Selected</app-select>
+  <app-toggle #supportingText>Supporting text</app-toggle>
+  <app-toggle #baseline>Baseline</app-toggle>
+  <app-toggle #interactive>Interactive</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+  <app-toggle #split>Split</app-toggle>
+  <app-select #leading [values]="[undefined, 'icon', 'avatar', 'image', 'video', 'large video']"
+    >Leading</app-select
+  >
+  <app-select #trailing [values]="[undefined, 'icon', 'avatar', 'image', 'check', 'button']"
+    >Trailing</app-select
+  >
+
+  <div class="inline-flex flex-col gap-2 w-80">
+    <md-list-item
+      [selected]="selected.value()"
+      [class.interactive]="interactive.value()"
+      [disabled]="disabled.value()"
+      [class.baseline]="baseline.value()"
+      [class.split]="split.value()"
+    >
+      @if (leading.value() === 'icon') {
+        <md-icon mdListItemLeading>home</md-icon>
+      }
+      @if (leading.value() === 'avatar') {
+        <md-avatar mdListItemLeading src="https://i.pravatar.cc/150"></md-avatar>
+      }
+      @if (leading.value() === 'image') {
+        <img mdListItemLeading src="https://via.placeholder.com/40" />
+      }
+      @if (leading.value() === 'video') {
+        <img mdListItemLeading class="video" src="https://via.placeholder.com/100x56" />
+      }
+      @if (leading.value() === 'large video') {
+        <img mdListItemLeading class="video large" src="https://via.placeholder.com/114x64" />
+      }
+      List Item
+      @if (supportingText.value()) {
+        <md-list-item-supporting-text>Supporting text</md-list-item-supporting-text>
+      }
+      @if (trailing.value() === 'icon') {
+        <md-icon mdListItemTrailing>home</md-icon>
+      }
+      @if (trailing.value() === 'avatar') {
+        <md-avatar mdListItemTrailing src="https://i.pravatar.cc/150"></md-avatar>
+      }
+      @if (trailing.value() === 'image') {
+        <img mdListItemTrailing src="https://via.placeholder.com/40" />
+      }
+      @if (trailing.value() === 'check') {
+        <md-check mdListItemTrailing></md-check>
+      }
+      @if (trailing.value() === 'button') {
+        <button mdIconButton mdListItemTrailing class="ibtn-narrow">menu</button>
+      }
+    </md-list-item>
+    <button
+      mdListItem
+      [selected]="selected.value()"
+      [disabled]="disabled.value()"
+      [class.baseline]="baseline.value()"
+    >
+      @if (leading.value() === 'icon') {
+        <md-icon mdListItemLeading>home</md-icon>
+      }
+      @if (leading.value() === 'avatar') {
+        <md-avatar mdListItemLeading src="https://i.pravatar.cc/150"></md-avatar>
+      }
+      @if (leading.value() === 'image') {
+        <img mdListItemLeading src="https://via.placeholder.com/40" />
+      }
+      @if (leading.value() === 'video') {
+        <img mdListItemLeading class="video" src="https://via.placeholder.com/100x56" />
+      }
+      @if (leading.value() === 'large video') {
+        <img mdListItemLeading class="video large" src="https://via.placeholder.com/114x64" />
+      }
+      List Item
+      @if (supportingText.value()) {
+        <md-list-item-supporting-text>Supporting text</md-list-item-supporting-text>
+      }
+      @if (trailing.value() === 'icon') {
+        <md-icon mdListItemTrailing>home</md-icon>
+      }
+      @if (trailing.value() === 'avatar') {
+        <md-avatar mdListItemTrailing src="https://i.pravatar.cc/150"></md-avatar>
+      }
+      @if (trailing.value() === 'image') {
+        <img mdListItemTrailing src="https://via.placeholder.com/40" />
+      }
+    </button>
+  </div>
+  <md-list>
+    <md-list-container>
+      <button mdListItem>List Item</button>
+      <button mdListItem>List Item</button>
+    </md-list-container>
+  </md-list>
+
+  <h2>Dismissible</h2>
+  <md-list class="w-80">
+    <md-list-container>
+      @for (item of dismissibleItems(); track item) {
+        <md-list-dismissible (dismissed)="removeDismissible(item)">
+          <md-list-item>
+            Swipe me ({{ item }})
+            <md-list-item-supporting-text>Drag horizontally to dismiss</md-list-item-supporting-text>
+          </md-list-item>
+        </md-list-dismissible>
+      }
+    </md-list-container>
+  </md-list>
+  <button mdButton class="self-start" (click)="resetDismissible()">Reset</button>
+
+  <h2>Expandable</h2>
+  <md-list class="w-80">
+    <md-list-container>
+      <md-list-expandable>
+        <md-list-item class="interactive">
+          Expandable item
+          <md-icon mdListItemTrailing>keyboard_arrow_down</md-icon>
+        </md-list-item>
+        <div class="p-4">
+          This is the expanded content. It can contain anything, like text, images, or other
+          components.
+        </div>
+      </md-list-expandable>
+      <button mdListItem>List Item</button>
+    </md-list-container>
+  </md-list>
+</app-properties-content>

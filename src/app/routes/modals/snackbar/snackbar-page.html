@@ -1,0 +1,37 @@
+<app-properties-content>
+  <app-toggle #multiline>Multiline</app-toggle>
+  <app-toggle #anchored>Anchored</app-toggle>
+  <app-toggle #autoDismiss>Auto dismiss (3s)</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <div class="inline-flex gap-4">
+      <button mdButton (click)="snackbar.toggle()">Toggle snackbar</button>
+      <button mdButton (click)="interactive.toggle()">Toggle interactive snackbar</button>
+    </div>
+
+    <md-snackbar
+      #snackbar
+      [multiline]="multiline.value()"
+      [anchored]="anchored.value()"
+      [autoDismiss]="autoDismiss.value() ? 3000 : 0"
+      (closed)="closedCount.set(closedCount() + 1)"
+    >
+      Photo has been archived. Swipe this snackbar sideways on touch devices to dismiss it.
+      <button mdButton>Undo</button>
+      <button mdIconButton>close</button>
+    </md-snackbar>
+
+    <button
+      mdSnackbar
+      #interactive
+      [multiline]="multiline.value()"
+      [anchored]="anchored.value()"
+      [autoDismiss]="autoDismiss.value() ? 3000 : 0"
+      (closed)="closedCount.set(closedCount() + 1)"
+    >
+      Tap anywhere on this snackbar to dismiss it.
+    </button>
+
+    <span>Closed count: {{ closedCount() }}</span>
+  </div>
+</app-properties-content>

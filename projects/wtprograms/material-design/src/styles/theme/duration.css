@@ -1,0 +1,28 @@
+@theme {
+  --duration-exp-fast-spatial: 350ms;
+  --duration-exp-default-spatial: 500ms;
+  --duration-exp-slow-spatial: 650ms;
+  --duration-exp-fast-effects: 150ms;
+  --duration-exp-default-effects: 200ms;
+  --duration-exp-slow-effects: 300ms;
+  --duration-std-fast-spatial: 350ms;
+  --duration-std-default-spatial: 500ms;
+  --duration-std-slow-spatial: 750ms;
+  --duration-std-fast-effects: 150ms;
+  --duration-std-default-effects: 200ms;
+  --duration-std-slow-effects: 300ms;
+
+  /* Aliases for Tailwind duration-* utility classes */
+  --transition-duration-exp-fast-spatial: var(--duration-exp-fast-spatial);
+  --transition-duration-exp-default-spatial: var(--duration-exp-default-spatial);
+  --transition-duration-exp-slow-spatial: var(--duration-exp-slow-spatial);
+  --transition-duration-exp-fast-effects: var(--duration-exp-fast-effects);
+  --transition-duration-exp-default-effects: var(--duration-exp-default-effects);
+  --transition-duration-exp-slow-effects: var(--duration-exp-slow-effects);
+  --transition-duration-std-fast-spatial: var(--duration-std-fast-spatial);
+  --transition-duration-std-default-spatial: var(--duration-std-default-spatial);
+  --transition-duration-std-slow-spatial: var(--duration-std-slow-spatial);
+  --transition-duration-std-fast-effects: var(--duration-std-fast-effects);
+  --transition-duration-std-default-effects: var(--duration-std-default-effects);
+  --transition-duration-std-slow-effects: var(--duration-std-slow-effects);
+}

@@ -1,0 +1,104 @@
+@layer components {
+  md-carousel {
+    /* M3 spec: 8dp gap, 28dp item shape, 40-56dp small items. */
+    --carousel-height: 13rem;
+    --carousel-gap: 0.5rem;
+    --carousel-item-width: clamp(10rem, 45%, 18rem);
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--carousel-gap);
+    height: var(--carousel-height);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    /* Item sizes track the scroll position; anchoring would fight that. */
+    overflow-anchor: none;
+    scrollbar-width: none;
+    outline: none;
+    cursor: grab;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Reserves the scroll range lost to shrunken items. */
+    &::after {
+      content: '';
+      flex: 0 0 var(--_md-carousel-end-spacer, 0px);
+    }
+
+    /* Vertical: the same carousel on the block axis. */
+    &[vertical] {
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+
+      md-carousel-item {
+        width: 100%;
+        height: var(--carousel-item-width);
+      }
+    }
+
+    &[layout='uncontained'] {
+      --carousel-item-width: 16rem;
+      /* M3: uncontained carousels scroll freely without snapping. */
+      scroll-snap-type: none;
+    }
+
+    /* Must come after the layout blocks so it beats their snap settings. */
+    &.md-carousel--dragging {
+      scroll-snap-type: none;
+      cursor: grabbing;
+
+      md-carousel-item {
+        pointer-events: none;
+      }
+    }
+
+    /* The end of the list is always a reachable snap position. */
+    md-carousel-item:last-child {
+      scroll-snap-align: end;
+    }
+
+    md-carousel-item {
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--carousel-item-width);
+      height: 100%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      scroll-snap-align: start;
+      background-color: var(--color-surface-container);
+      user-select: none;
+      -webkit-user-drag: none;
+
+      img,
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+
+      [mdCarouselLabel] {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        padding: 2.5rem 1rem 1rem 1rem;
+        color: #fff;
+        font: var(--font-shorthand-title-sm);
+        letter-spacing: var(--tracking-title-sm);
+        background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        opacity: var(--_md-carousel-label-opacity, 1);
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<app-properties-content>
+  <app-toggle #closeOnMouseLeave [value]="true">Close on mouse leave</app-toggle>
+
+  <div class="inline-flex items-start gap-8 p-20">
+    <span class="inline-flex self-start">
+      <button mdButton>Plain</button>
+      <md-tooltip>Plain tooltip</md-tooltip>
+    </span>
+    <span class="inline-flex self-start">
+      <button mdButton>Rich</button>
+      <md-tooltip class="rich" [closeOnMouseLeave]="closeOnMouseLeave.value()">
+        <md-tooltip-headline>Rich tooltip</md-tooltip-headline>
+        Rich tooltips bring attention to a particular element or feature that warrants the user's
+        focus.
+        <button mdButton>Action</button>
+      </md-tooltip>
+    </span>
+  </div>
+</app-properties-content>

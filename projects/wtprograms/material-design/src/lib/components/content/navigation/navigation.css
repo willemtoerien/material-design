@@ -1,0 +1,56 @@
+@layer components {
+  md-navigation {
+    --navigation-item-icon-color: var(--color-on-surface-variant);
+    --navigation-item-color: var(--color-on-surface-variant);
+    --navigation-item-selected-icon-color: var(--color-on-secondary);
+    --navigation-item-selected-color: var(--color-secondary);
+    --navigation-item-container-background-color: transparent;
+    --navigation-item-container-selected-background-color: var(--color-secondary);
+
+    display: inline-flex;
+    flex-direction: var(--navigation-flex-direction);
+    align-items: var(--navigation-align-items);
+    justify-content: center;
+    gap: var(--navigation-gap);
+    padding-block: 0.5rem;
+    padding-inline: 0.5rem;
+    transition: gap var(--duration-exp-default-spatial) var(--ease-exp-default-spatial);
+
+    hr {
+      display: var(--navigation-slot-display, inline-flex);
+      width: 100%;
+      border-color: var(--color-outline-variant);
+    }
+
+    md-navigation-slot {
+      display: var(--navigation-slot-display, inline-flex);
+
+      flex-direction: var(--navigation-item-flex-direction);
+      justify-content: var(--navigation-item-justify-content);
+      align-items: center;
+      gap: var(--navigation-item-gap);
+      padding-block: var(--navigation-item-padding-block);
+      padding-inline: var(--navigation-item-padding-inline);
+      color: var(--color-on-surface-variant);
+      white-space: nowrap;
+
+      font: var(--navigation-item-font);
+      letter-spacing: var(--navigation-item-letter-spacing);
+
+      height: var(--navigation-item-height);
+      width: var(--navigation-item-width);
+      flex-shrink: 0;
+
+      transition: padding var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+      img,
+      svg {
+        max-height: 1.5rem;
+      }
+
+      md-icon {
+        --icon-size: 1.5;
+      }
+    }
+  }
+}

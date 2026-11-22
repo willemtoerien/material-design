@@ -1,0 +1,332 @@
+@layer components {
+  md-field {
+    --field-body-padding-start: 1rem;
+    --field-body-padding-end: 1rem;
+    --field-container-background-color: initial;
+    --field-container-color: initial;
+    --field-container-border-start-start-radius: initial;
+    --field-container-border-start-end-radius: initial;
+    --field-container-border-end-start-radius: initial;
+    --field-container-border-end-end-radius: initial;
+    --field-container-border-color: initial;
+    --field-container-border-width: initial;
+    --field-label-color: var(--color-on-surface-variant);
+    --field-label-start: var(--field-content-start);
+    --field-label-top: 1rem;
+    --field-label-font: var(--font-shorthand-body-lg);
+    --field-label-tracking: var(--tracking-body-lg);
+    --field-content-opacity: 1;
+    --field-control-margin-top: 0rem;
+    --field-leading-color: var(--color-on-surface-variant);
+    --field-trailing-color: var(--color-on-surface-variant);
+    --field-footer-color: var(--color-on-surface-variant);
+    --field-content-color: var(--color-on-surface);
+
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-grow: 1;
+    isolation: isolate;
+
+    &[error] {
+      --field-label-color: var(--color-error) !important;
+      --field-trailing-color: var(--color-error) !important;
+      --field-footer-color: var(--color-error) !important;
+      --field-container-border-color: var(--color-error) !important;
+    }
+
+    &[disabled] {
+      pointer-events: none;
+
+      --field-label-color: var(--color-disabled-text) !important;
+      --field-trailing-color: var(--color-disabled-text) !important;
+      --field-footer-color: var(--color-disabled-text) !important;
+      --field-container-border-color: var(--color-disabled-text) !important;
+      --field-container-color: var(--color-disabled-text) !important;
+      --field-leading-color: var(--color-disabled-text) !important;
+      --field-content-color: var(--color-disabled-text) !important;
+
+      &[variant='filled'] {
+        --field-container-background-color: var(--color-disabled-background) !important;
+      }
+
+      img,
+      svg {
+        opacity: 38%;
+      }
+    }
+
+    .md-field--body {
+      display: inline-flex;
+      position: relative;
+      gap: 1rem;
+      min-height: 3.5rem;
+      padding-inline: var(--field-body-padding-start) var(--field-body-padding-end);
+      padding-block: 0.5rem;
+    }
+
+    .md-field--container {
+      z-index: -1;
+      background-color: var(--field-container-background-color);
+      color: var(--field-container-color);
+      position: absolute;
+      inset-block: 0;
+      inset-inline: 0;
+      border-start-start-radius: var(--field-container-border-start-start-radius);
+      border-start-end-radius: var(--field-container-border-start-end-radius);
+      border-end-start-radius: var(--field-container-border-end-start-radius);
+      border-end-end-radius: var(--field-container-border-end-end-radius);
+      transition:
+        background-color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects),
+        border-color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects),
+        color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects);
+    }
+
+    .md-field--footer {
+      display: inline-flex;
+      padding-inline: 1rem;
+      gap: 1rem;
+      font: var(--font-shorthand-body-sm);
+      letter-spacing: var(--tracking-body-sm);
+      justify-content: space-between;
+      color: var(--field-footer-color);
+    }
+
+    md-field-counter {
+      white-space: nowrap;
+      margin-inline-start: auto;
+    }
+
+    img {
+      max-height: 1.5rem;
+    }
+
+    md-icon {
+      --icon-size: 1.5;
+    }
+
+    md-field-label,
+    [mdFieldLabel] {
+      position: absolute;
+      color: var(--field-label-color);
+      inset-inline-start: var(--field-label-start);
+      top: var(--field-label-top);
+      font: var(--field-label-font);
+      letter-spacing: var(--field-label-tracking);
+      pointer-events: none;
+
+      transition:
+        inset var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial),
+        font-size var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial),
+        letter-spacing var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial),
+        color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects);
+    }
+
+    &[required] {
+      md-field-label,
+      [mdFieldLabel] {
+        &::after {
+          content: ' *';
+        }
+      }
+    }
+
+    md-field-prefix,
+    md-field-suffix {
+      margin-top: 0.5rem;
+      padding-top: calc(var(--field-control-margin-top) - 0.5rem);
+
+      transition: padding var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial);
+    }
+
+    [mdFieldLeading],
+    [mdFieldTrailing] {
+      align-self: center;
+
+      &:is(md-avatar, [mdAvatar]) {
+        --avatar-size: 2rem;
+      }
+      &:is(md-loading-indicator) {
+        --loading-indicator-size: 2rem;
+      }
+      &:is(md-circular-progress-indicator) {
+        --circular-progress-indicator-size: 2rem !important;
+      }
+      &:is([mdIconButton]) {
+        --icon-button-size: 2rem !important;
+      }
+    }
+
+    /* Multiline fields pin the icons to the top instead of centering them. */
+    &:has(textarea) {
+      [mdFieldLeading],
+      [mdFieldTrailing] {
+        align-self: flex-start;
+        margin-top: 0.5rem;
+      }
+    }
+
+    [mdFieldLeading] {
+      color: var(--field-leading-color);
+    }
+
+    [mdFieldTrailing] {
+      color: var(--field-trailing-color);
+    }
+
+    md-field-supporting-text,
+    md-field-counter {
+      color: var(--field-footer-color);
+    }
+
+    md-field-control,
+    [mdFieldControl] {
+      height: 100%;
+      flex-grow: 1;
+      padding-top: var(--field-control-margin-top);
+
+      transition: padding var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial);
+    }
+
+    .md-field--content {
+      opacity: var(--field-content-opacity);
+      transition: all var(--duration-expressive-fast-effects) var(--ease-expressive-fast-effects);
+      font: var(--font-shorthand-body-lg);
+      letter-spacing: var(--tracking-body-lg);
+      display: inline-flex;
+      flex-grow: 1;
+      color: var(--field-content-color);
+
+      transition:
+        opacity var(--ease-exp-fast-effects) var(--duration-exp-fast-effects),
+        color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects);
+    }
+
+    &:has([mdFieldLeading]) {
+      --field-body-padding-start: 0.75rem;
+    }
+
+    &:has([mdFieldTrailing]) {
+      --field-body-padding-end: 0.75rem;
+    }
+
+    &:has(md-field-label, [mdFieldLabel]):not(.populated) {
+      --field-content-opacity: 0;
+    }
+
+    &.populated {
+      --field-label-color: var(--color-primary);
+      --field-label-font: var(--font-shorthand-label-sm);
+      --field-label-tracking: var(--tracking-label-sm);
+
+      md-icon[mdFieldLeading] {
+        --icon-filled: 1;
+      }
+    }
+
+    &[variant='filled'] {
+      --field-container-background-color: var(--color-surface-container-highest);
+      --field-container-color: var(--color-on-surface);
+      --field-container-border-start-start-radius: var(--radius-sm);
+      --field-container-border-start-end-radius: var(--radius-sm);
+      --field-container-border-color: var(--color-outline);
+      --field-container-border-width: 0.0625rem;
+      --field-container-border-scale: scaleX(0);
+
+      &.populated {
+        --field-container-color: var(--color-on-surface);
+        --field-container-border-start-start-radius: var(--radius-sm);
+        --field-container-border-start-end-radius: var(--radius-sm);
+        --field-container-border-color: var(--color-primary);
+        --field-container-border-scale: scaleX(1);
+        --field-label-top: 0.7rem;
+      }
+
+      .md-field--container {
+        border-bottom: var(--field-container-border-width) solid var(--field-container-border-color);
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset-block: auto 0;
+          inset-inline: 0;
+          height: var(--field-container-border-width);
+          background-color: var(--field-container-border-color);
+          transform: var(--field-container-border-scale);
+
+          transition:
+            background-color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects),
+            transform var(--ease-exp-fast-effects) var(--duration-exp-fast-effects),
+            height var(--ease-exp-fast-spatial) var(--duration-exp-fast-spatial);
+        }
+      }
+
+      &:has(md-field-label, [mdFieldLabel]).populated {
+        --field-control-margin-top: 1rem;
+      }
+    }
+
+    &[variant='outlined'] {
+      --field-container-background-color: transparent;
+      --field-container-color: var(--color-on-surface);
+      --field-container-border-start-start-radius: var(--radius-sm);
+      --field-container-border-start-end-radius: var(--radius-sm);
+      --field-container-border-end-start-radius: var(--radius-sm);
+      --field-container-border-end-end-radius: var(--radius-sm);
+      --field-container-border-color: var(--color-outline);
+      --field-container-border-width: 0.0625rem;
+      --field-container-border-scale: scaleX(0);
+      --field-container-border-end-start: 0.75rem;
+
+      &.populated {
+        --field-container-color: var(--color-on-surface);
+        --field-container-border-color: var(--color-primary);
+        --field-container-border-width: 0.125rem;
+        --field-container-border-scale: scaleX(1);
+        --field-label-top: -0.4375rem;
+        --field-label-start: 1rem;
+      }
+
+      .md-field--container {
+        border-inline: var(--field-container-border-width) solid var(--field-container-border-color);
+        border-top: var(--field-container-border-width) solid transparent;
+        border-bottom: var(--field-container-border-width) solid var(--field-container-border-color);
+
+        &::before {
+          content: '';
+          position: absolute;
+          border-top: var(--field-container-border-width) solid var(--field-container-border-color);
+          border-inline-start: var(--field-container-border-width) solid transparent;
+          border-start-start-radius: inherit;
+          width: 0.75rem;
+          inset-block: calc(var(--field-container-border-width) * -1) 0;
+          inset-inline-start: calc(var(--field-container-border-width) * -1);
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          border-top: var(--field-container-border-width) solid var(--field-container-border-color);
+          border-inline-end: var(--field-container-border-width) solid transparent;
+          border-start-end-radius: inherit;
+          margin-inline-start: var(--field-container-border-end-start);
+          inset-block: calc(var(--field-container-border-width) * -1) 0;
+          inset-inline-start: calc(var(--field-container-border-width) * -1);
+          inset-inline-end: calc(var(--field-container-border-width) * -1);
+          transition-duration: var(--duration-st-4);
+          transition-timing-function: var(--ease-std);
+          transition-property: margin;
+
+          transition: border-color var(--ease-exp-fast-effects) var(--duration-exp-fast-effects);
+        }
+      }
+
+      &:has(md-field-label, [mdFieldLabel]).populated {
+        --field-container-border-end-start: calc(
+          1rem + 0.125rem + var(--field-label-width) + 0.125rem
+        );
+      }
+    }
+  }
+}

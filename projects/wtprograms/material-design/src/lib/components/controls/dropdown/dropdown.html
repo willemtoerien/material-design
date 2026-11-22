@@ -1,0 +1,33 @@
+<md-field
+  #field
+  [class.populated]="populated()"
+  [variant]="variant()"
+  [error]="invalid()"
+  [label]="label()"
+  [supportingText]="supportingText()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [dirty]="dirty()"
+  [required]="required()"
+  [showRequired]="showRequired()"
+  [disabled]="disabled()"
+>
+  <ng-content select="md-field-label" ngProjectAs="md-field-label" />
+  <ng-content select="[mdFieldLeading]" ngProjectAs="[mdFieldLeading]" />
+  <ng-content select="md-field-prefix" ngProjectAs="md-field-prefix" />
+  <ng-content select="md-field-suffix" ngProjectAs="md-field-suffix" />
+  <ng-content select="md-field-supporting-text" ngProjectAs="md-field-supporting-text" />
+  <button #fieldButton mdFieldControl type="button">
+    <ng-content>
+      {{ value() }}
+    </ng-content>
+  </button>
+  <md-icon mdFieldTrailing>keyboard_arrow_down</md-icon>
+</md-field>
+<md-popover #popover [positionFor]="field.body().nativeElement" [useAnchorWidth]="true">
+  <md-list role="listbox">
+    <md-list-container>
+      <ng-content select="[mdListItem]" />
+    </md-list-container>
+  </md-list>
+</md-popover>

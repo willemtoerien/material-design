@@ -1,0 +1,8 @@
+<app-properties-content>
+  <app-toggle #focusVisible>Focus Visible</app-toggle>
+
+  <button class="h-20 w-20 relative border border-outline-variant inline-flex justify-center items-center outline-0">
+    Button
+    <md-focus-ring [focusVisible]="focusVisible.value()" />
+  </button>
+</app-properties-content>

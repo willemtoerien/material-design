@@ -1,0 +1,38 @@
+<app-properties-content>
+  <app-select #size [values]="['default', 'small', 'medium', 'large', 'extra-large']"
+    >Size</app-select
+  >
+  <app-toggle #range (valueChange)="onRangeChange($event)">Range</app-toggle>
+  <app-toggle #stepIndicator>Step indicator</app-toggle>
+  <app-toggle #vertical>Vertical</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+  <app-toggle #activeStart>Active start icon</app-toggle>
+  <app-toggle #activeEnd>Active end icon</app-toggle>
+  <app-toggle #inactiveStart>Inactive start icon</app-toggle>
+  <app-toggle #inactiveEnd>Inactive end icon</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-4 p-10">
+    <div class="inline-flex items-center justify-center" [class.h-96]="vertical.value()">
+      <md-slider
+        class="inline-block w-80"
+        [class.small]="size.value() === 'small'"
+        [class.medium]="size.value() === 'medium'"
+        [class.large]="size.value() === 'large'"
+        [class.extra-large]="size.value() === 'extra-large'"
+        [(value)]="value"
+        [mdMin]="0"
+        [mdMax]="100"
+        [step]="stepIndicator.value() ? 10 : undefined"
+        [stepIndicator]="stepIndicator.value()"
+        [range]="range.value()"
+        [vertical]="vertical.value()"
+        [disabled]="disabled.value()"
+        [activeStartIcon]="activeStart.value() ? 'volume_down' : undefined"
+        [activeEndIcon]="activeEnd.value() ? 'volume_up' : undefined"
+        [inactiveStartIcon]="inactiveStart.value() ? 'volume_down' : undefined"
+        [inactiveEndIcon]="inactiveEnd.value() ? 'volume_up' : undefined"
+      ></md-slider>
+    </div>
+    <span>Value: {{ value() | json }}</span>
+  </div>
+</app-properties-content>

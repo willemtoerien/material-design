@@ -1,0 +1,15 @@
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--color-disabled-background),
+    var(--color-disabled-text),
+    var(--color-disabled-background)
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 2s infinite;
+}
+
+html[dir='rtl'] .skeleton {
+  scale: -1 1;
+}

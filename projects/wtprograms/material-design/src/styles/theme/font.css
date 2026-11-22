@@ -1,0 +1,63 @@
+@theme {
+  --font-*: initial;
+  --font-brand: 'Google Sans', sans-serif;
+  --font-plain: 'Google Sans Text', sans-serif;
+  --font-mono: 'Google Sans Mono', monospace;
+  --font-icon: 'Material Symbols Outlined';
+
+  --font-display-lg: var(--font-brand);
+  --font-display-md: var(--font-brand);
+  --font-display-sm: var(--font-brand);
+  --font-headline-lg: var(--font-brand);
+  --font-headline-md: var(--font-brand);
+  --font-headline-sm: var(--font-brand);
+  --font-title-lg: var(--font-plain);
+  --font-title-md: var(--font-plain);
+  --font-title-sm: var(--font-plain);
+  --font-body-lg: var(--font-plain);
+  --font-body-md: var(--font-plain);
+  --font-body-sm: var(--font-plain);
+  --font-label-lg: var(--font-plain);
+  --font-label-md: var(--font-plain);
+  --font-label-sm: var(--font-plain);
+
+  --font-weight-*: initial;
+  --font-weight-2bd: 700;
+  --font-weight-bd: 600;
+  --font-weight-md: 500;
+  --font-weight-rg: 400;
+  --font-weight-lt: 300;
+
+  --font-weight-display-lg: var(--font-weight-lt);
+  --font-weight-display-md: var(--font-weight-lt);
+  --font-weight-display-sm: var(--font-weight-lt);
+  --font-weight-headline-lg: var(--font-weight-rg);
+  --font-weight-headline-md: var(--font-weight-rg);
+  --font-weight-headline-sm: var(--font-weight-rg);
+  --font-weight-title-lg: var(--font-weight-md);
+  --font-weight-title-md: var(--font-weight-md);
+  --font-weight-title-sm: var(--font-weight-md);
+  --font-weight-body-lg: var(--font-weight-rg);
+  --font-weight-body-md: var(--font-weight-rg);
+  --font-weight-body-sm: var(--font-weight-rg);
+  --font-weight-label-lg: var(--font-weight-md);
+  --font-weight-label-md: var(--font-weight-md);
+  --font-weight-label-sm: var(--font-weight-md);
+
+  --font-shorthand-*: initial;
+  --font-shorthand-display-lg: var(--font-weight-display-lg) var(--text-display-lg) / var(--leading-display-lg) var(--font-display-lg);
+  --font-shorthand-display-md: var(--font-weight-display-md) var(--text-display-md) / var(--leading-display-md) var(--font-display-md);
+  --font-shorthand-display-sm: var(--font-weight-display-sm) var(--text-display-sm) / var(--leading-display-sm) var(--font-display-sm);
+  --font-shorthand-headline-lg: var(--font-weight-headline-lg) var(--text-headline-lg) / var(--leading-headline-lg) var(--font-headline-lg);
+  --font-shorthand-headline-md: var(--font-weight-headline-md) var(--text-headline-md) / var(--leading-headline-md) var(--font-headline-md);
+  --font-shorthand-headline-sm: var(--font-weight-headline-sm) var(--text-headline-sm) / var(--leading-headline-sm) var(--font-headline-sm);
+  --font-shorthand-title-lg: var(--font-weight-title-lg) var(--text-title-lg) / var(--leading-title-lg) var(--font-title-lg);
+  --font-shorthand-title-md: var(--font-weight-title-md) var(--text-title-md) / var(--leading-title-md) var(--font-title-md);
+  --font-shorthand-title-sm: var(--font-weight-title-sm) var(--text-title-sm) / var(--leading-title-sm) var(--font-title-sm);
+  --font-shorthand-body-lg: var(--font-weight-body-lg) var(--text-body-lg) / var(--leading-body-lg) var(--font-body-lg);
+  --font-shorthand-body-md: var(--font-weight-body-md) var(--text-body-md) / var(--leading-body-md) var(--font-body-md);
+  --font-shorthand-body-sm: var(--font-weight-body-sm) var(--text-body-sm) / var(--leading-body-sm) var(--font-body-sm);
+  --font-shorthand-label-lg: var(--font-weight-label-lg) var(--text-label-lg) / var(--leading-label-lg) var(--font-label-lg);
+  --font-shorthand-label-md: var(--font-weight-label-md) var(--text-label-md) / var(--leading-label-md) var(--font-label-md);
+  --font-shorthand-label-sm: var(--font-weight-label-sm) var(--text-label-sm) / var(--leading-label-sm) var(--font-label-sm);
+}

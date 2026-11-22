@@ -1,0 +1,15 @@
+<app-properties-content>
+  <app-toggle #divider>Divider</app-toggle>
+  <md-breadcrumb [divider]="divider.value() ? 'home' : 'chevron_right'">
+    <span>Single</span>
+  </md-breadcrumb>
+  <md-breadcrumb [divider]="divider.value() ? 'home' : 'chevron_right'">
+    <a href="#">One</a>
+    <span>Two</span>
+  </md-breadcrumb>
+  <md-breadcrumb [divider]="divider.value() ? 'home' : 'chevron_right'">
+    <a href="#">One</a>
+    <a href="#">Two</a>
+    <span>Three</span>
+  </md-breadcrumb>
+</app-properties-content>

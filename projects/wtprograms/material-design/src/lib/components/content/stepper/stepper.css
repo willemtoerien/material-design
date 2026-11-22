@@ -1,0 +1,95 @@
+@layer components {
+  md-stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .md-stepper--header {
+      display: flex;
+      align-items: center;
+    }
+
+    .md-stepper--separator {
+      border: none;
+      margin: 0;
+    }
+
+    md-stepper-pane {
+      display: block;
+    }
+
+    /* Horizontal */
+    &[horizontal] {
+      .md-stepper--separator {
+        flex: 1;
+        height: 0;
+        border-top: 1px solid var(--color-outline-variant);
+      }
+
+      .md-stepper--body {
+        display: flex;
+        overflow-x: hidden;
+
+        md-stepper-pane {
+          width: 100%;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    /* Vertical */
+    &:not([horizontal]) {
+      .md-stepper--header {
+        flex-direction: column;
+        align-items: stretch;
+
+        md-stepper-pane {
+          margin-inline-start: 1.25rem;
+          border-inline-start: 2px solid var(--color-outline-variant);
+          display: grid;
+          grid-template-rows: 0fr;
+          transition: grid-template-rows var(--duration-exp-default-spatial)
+            var(--ease-exp-default-spatial);
+          overflow: hidden;
+
+          .md-stepper-pane--content {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 1rem;
+            overflow: hidden;
+            min-height: 0;
+            padding-inline-start: 1rem;
+            padding-block: 0;
+            transition: padding-block var(--duration-exp-default-spatial)
+              var(--ease-exp-default-spatial);
+          }
+
+          &[open] {
+            grid-template-rows: 1fr;
+
+            .md-stepper-pane--content {
+              padding-block: 0.5rem;
+            }
+          }
+        }
+      }
+
+      .md-stepper--separator {
+        width: 0;
+        height: 1.5rem;
+        border-inline-start: 2px solid var(--color-outline-variant);
+        margin-inline-start: 1.25rem;
+        transition: height var(--duration-exp-default-spatial) var(--ease-exp-default-spatial);
+        border-top: none !important;
+      }
+
+      md-stepper-pane[open] + .md-stepper--separator {
+        height: 0;
+      }
+
+      .md-stepper--body {
+        display: none;
+      }
+    }
+  }
+}

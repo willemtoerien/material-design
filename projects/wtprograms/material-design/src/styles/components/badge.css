@@ -1,0 +1,93 @@
+@layer components {
+  md-badge,
+  [badge] {
+    --badge-background-color: var(--color-error);
+    --badge-color: var(--color-on-error);
+    --badge-font: var(--font-shorthand-label-sm);
+    --badge-letter-spacing: var(--tracking-label-sm);
+    --badge-width: auto;
+    --badge-height: 1rem;
+    --badge-border-radius: calc(var(--badge-height) / 2);
+    --badge-padding-block: 0;
+    --badge-padding-inline: 0.25rem;
+
+    &::after {
+      content: attr(badge-text);
+      display: var(--_badge-display);
+      align-items: center;
+      justify-content: center;
+      background-color: var(--badge-background-color);
+      color: var(--badge-color);
+      font: var(--badge-font);
+      letter-spacing: var(--badge-letter-spacing);
+      pointer-events: none;
+      border-radius: var(--badge-border-radius);
+      white-space: nowrap;
+      padding-block: var(--badge-padding-block);
+      padding-inline: var(--badge-padding-inline);
+      flex-grow: 0;
+      flex-shrink: 0;
+      width: var(--badge-width);
+      height: var(--badge-height);
+    }
+
+    &[badge-dot]::after {
+      --badge-width: 0.375rem;
+      --badge-height: 0.375rem;
+      --badge-padding-block: 0;
+      --badge-padding-inline: 0;
+    }
+
+    &[badge-single-character]::after {
+      --badge-width: 1rem;
+      --badge-height: 1rem;
+      --badge-padding-block: 0;
+      --badge-padding-inline: 0;
+    }
+  }
+
+  md-badge {
+    position: relative;
+    display: var(--_badge-display);
+    vertical-align: middle;
+  }
+
+  /* Attached badges sit on the top-end of their host: counts/text grow
+     outward from the host's center, dots sit on the corner. */
+  [badge] {
+    position: relative;
+
+    &:not([badge-dot])::after {
+      position: absolute;
+      top: 0;
+      inset-inline-start: 50%;
+      translate: 0 -50%;
+    }
+
+    &[badge-dot]::after {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+      translate: 50% -50%;
+    }
+  }
+
+  html[dir='rtl'] [badge][badge-dot]::after {
+    translate: -50% -50%;
+  }
+
+  /* Wide hosts flow the badge inline after their content instead. */
+  :is([mdButton], md-chip, [mdChip])[badge]::after {
+    position: static;
+    translate: none;
+  }
+
+  /* Icon buttons anchor the badge on the icon glyph, not the button bounds. */
+  [mdIconButton][badge]::after {
+    top: calc(50% - var(--icon-button-icon-size) * 0.5rem);
+  }
+
+  [mdIconButton][badge][badge-dot]::after {
+    inset-inline-end: calc(50% - var(--icon-button-icon-size) * 0.5rem);
+  }
+}

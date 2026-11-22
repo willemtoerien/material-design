@@ -1,0 +1,51 @@
+<app-properties-content>
+  <app-select #selected [values]="[undefined, true, false]">Selected</app-select>
+  <app-toggle #forceInteractive>Force Interactive</app-toggle>
+  <app-toggle #pill>Pill</app-toggle>
+  <app-toggle #elevated>Elevated</app-toggle>
+  <app-select #icon [values]="[undefined, 'icon', 'avatar']">Icon</app-select>
+  <app-select #loading [values]="[undefined, 'loading', 'progress']">Loading</app-select>
+  <app-toggle #closable>Closable</app-toggle>
+
+  <ng-template #content>
+    @if (icon.value() === 'icon') {
+      <md-icon>home</md-icon>
+    }
+    @if (icon.value() === 'avatar') {
+      <md-avatar>W</md-avatar>
+    }
+    Chip
+  </ng-template>
+
+  <md-chip
+    [selected]="selected.value()"
+    [closable]="closable.value()"
+    [forceInteractive]="forceInteractive.value()"
+    [class.pill]="pill.value()"
+    [class.elevated]="elevated.value()"
+  >
+    @if (loading.value() === 'loading') {
+      <md-loading-indicator />
+    }
+    @if (loading.value() === 'progress') {
+      <md-progress-indicator type="circular" />
+    }
+    <ng-container *ngTemplateOutlet="content" />
+  </md-chip>
+
+  <button
+    mdChip
+    [selected]="selected.value()"
+    [closable]="closable.value()"
+    [class.pill]="pill.value()"
+    [class.elevated]="elevated.value()"
+  >
+    @if (loading.value() === 'loading') {
+      <md-loading-indicator />
+    }
+    @if (loading.value() === 'progress') {
+      <md-progress-indicator type="circular" />
+    }
+    <ng-container *ngTemplateOutlet="content" />
+  </button>
+</app-properties-content>

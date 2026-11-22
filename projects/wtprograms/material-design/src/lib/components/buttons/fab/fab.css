@@ -1,0 +1,166 @@
+@layer components {
+  [mdFab] {
+    --fab-background-color: var(--color-primary-container);
+    --fab-selected-background-color: var(--color-primary);
+    --fab-disabled-background-color: var(--color-disabled-background);
+    --fab-color: var(--color-on-primary-container);
+    --fab-selected-color: var(--color-on-primary);
+    --fab-border: 0;
+    --fab-box-shadow: var(--fab-box-shadow-default);
+    --fab-box-shadow-default: var(--shadow-3);
+    --fab-box-shadow-hover: var(--shadow-4);
+    --fab-box-shadow-active: var(--shadow-3);
+
+    --fab-height: 5rem;
+    --fab-font: var(--font-shorthand-title-lg);
+    --fab-letter-spacing: var(--tracking-title-lg);
+    --fab-border-radius: var(--radius-lgi);
+    --fab-selected-border-radius: calc(var(--fab-height) / 2);
+    --fab-active-border-radius: var(--radius-md);
+    --fab-padding-inline: 1.625rem;
+    --fab-gap-size: 0.75rem;
+    --fab-gap: 0;
+    --fab-icon-size: 1.75;
+
+    --fab-grid-columns: 0fr;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    height: var(--fab-height);
+    min-width: var(--fab-height);
+    font: var(--fab-font);
+    letter-spacing: var(--fab-letter-spacing);
+    border-radius: var(--fab-border-radius);
+    padding-inline: var(--fab-padding-inline);
+    background-color: var(--fab-background-color);
+    color: var(--fab-color);
+    outline: none;
+    border: var(--fab-border);
+    gap: var(--fab-gap);
+    text-align: center;
+    box-shadow: var(--fab-box-shadow);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      box-shadow var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      opacity var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border-radius var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      height var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      padding-inline var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      scale var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      translate var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      gap var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+    &:hover,
+    &:active {
+      color: var(--fab-color);
+    }
+
+    img,
+    svg {
+      height: calc(var(--fab-icon-size) * 1rem);
+      width: calc(var(--fab-icon-size) * 1rem);
+    }
+
+    md-icon {
+      --icon-size: var(--fab-icon-size);
+
+      &.md-fab--close {
+        display: none;
+      }
+    }
+
+    md-progress-indicator[type='circular'] {
+      --progress-indicator-circular-track-color: color-mix(
+        in srgb,
+        var(--fab-color) 100%,
+        transparent 80%
+      );
+      --progress-indicator-circular-color: var(--fab-color);
+      --progress-indicator-circular-size: calc(var(--fab-icon-size) * 1rem);
+
+      pointer-events: none;
+    }
+
+    md-loading-indicator {
+      --loading-indicator-size: calc(var(--fab-icon-size) * 1rem);
+      color: var(--fab-color);
+
+      pointer-events: none;
+    }
+
+    .md-fab--label {
+      white-space: nowrap;
+    }
+
+    .md-fab--label-container {
+      display: grid;
+      grid-template-columns: var(--fab-grid-columns);
+      transition: grid-template-columns var(--duration-exp-fast-spatial)
+        var(--ease-exp-fast-spatial);
+      overflow: hidden;
+
+      .md-fab--label {
+        overflow: hidden;
+        min-width: 0;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  [mdFab] {
+    &:hover,
+    &:active {
+      color: var(--fab-color);
+    }
+
+    &[selected='true'] {
+      --fab-border-radius: calc(var(--fab-height) / 2);
+      --fab-background-color: var(--fab-selected-background-color);
+      --fab-color: var(--fab-selected-color);
+      scale: 0.7;
+      translate: 0.5rem -0.5rem;
+
+      :not(:has(md-loading-indicator, md-progress-indicator)) md-icon {
+        display: inline-flex;
+
+        &:not(.md-fab--close) {
+          display: none;
+        }
+      }
+    }
+
+    &:hover {
+      --fab-box-shadow: var(--fab-box-shadow-hover);
+    }
+
+    &:active {
+      --fab-box-shadow: var(--fab-box-shadow-active);
+      --fab-border-radius: var(--fab-active-border-radius);
+    }
+
+    &:has(md-loading-indicator, md-progress-indicator) {
+      [mdFabIcon],
+      md-icon {
+        display: none;
+      }
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    &[disabled] {
+      --fab-background-color: var(--fab-disabled-background-color);
+      --fab-color: var(--color-disabled-text);
+    }
+  }
+}

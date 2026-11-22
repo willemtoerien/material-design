@@ -1,0 +1,54 @@
+@utility i-1 {
+  --icon-size: 0.5;
+}
+@utility i-2 {
+  --icon-size: 1;
+}
+
+@utility i-3 {
+  --icon-size: 1.5;
+}
+
+@utility i-4 {
+  --icon-size: 2;
+}
+
+@utility i-5 {
+  --icon-size: 2.5;
+}
+
+@utility i-6 {
+  --icon-size: 3;
+}
+
+@utility i-7 {
+  --icon-size: 3.5;
+}
+
+@utility i-8 {
+  --icon-size: 4;
+}
+
+@utility i-9 {
+  --icon-size: 4.5;
+}
+
+@utility i-10 {
+  --icon-size: 5;
+}
+
+@utility i-11 {
+  --icon-size: 5.5;
+}
+
+@utility i-12 {
+  --icon-size: 6;
+}
+
+@utility i-13 {
+  --icon-size: 6.5;
+}
+
+@utility i-14 {
+  --icon-size: 7;
+}

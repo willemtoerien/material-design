@@ -1,0 +1,117 @@
+<md-field
+  (bodyClick)="open()"
+  [class.populated]="populated()"
+  [variant]="variant()"
+  [error]="invalid()"
+  [label]="label()"
+  [supportingText]="supportingText()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [required]="required()"
+  [showRequired]="showRequired()"
+  [disabled]="disabled()"
+>
+  <ng-content select="md-field-label" ngProjectAs="md-field-label" />
+  <ng-content select="[mdFieldLeading]" ngProjectAs="[mdFieldLeading]" />
+  <ng-content select="md-field-supporting-text" ngProjectAs="md-field-supporting-text" />
+  <button #fieldButton mdFieldControl type="button">{{ valueText() }}</button>
+  <md-icon mdFieldTrailing>schedule</md-icon>
+</md-field>
+
+<dialog mdDialog>
+  <md-dialog-body>
+    <div class="md-time-picker--content">
+    <span class="md-time-picker--headline">Select time</span>
+    <div class="md-time-picker--selectors">
+      @if (inputMode() === 'dial') {
+        <button
+          type="button"
+          class="md-time-picker--time"
+          [class.selected]="mode() === 'hour'"
+          (click)="mode.set('hour')"
+        >
+          {{ hourText() }}
+        </button>
+      } @else {
+        <input
+          class="md-time-picker--time selected"
+          type="text"
+          inputmode="numeric"
+          maxlength="2"
+          [value]="hourText()"
+          (change)="hourInput($event)"
+        />
+      }
+      <span class="md-time-picker--separator">:</span>
+      @if (inputMode() === 'dial') {
+        <button
+          type="button"
+          class="md-time-picker--time"
+          [class.selected]="mode() === 'minute'"
+          (click)="mode.set('minute')"
+        >
+          {{ minuteText() }}
+        </button>
+      } @else {
+        <input
+          class="md-time-picker--time"
+          type="text"
+          inputmode="numeric"
+          maxlength="2"
+          [value]="minuteText()"
+          (change)="minuteInput($event)"
+        />
+      }
+      @if (hour12()) {
+        <div class="md-time-picker--period">
+          <button type="button" [class.selected]="period() === 'AM'" (click)="setPeriod('AM')">
+            AM
+          </button>
+          <button type="button" [class.selected]="period() === 'PM'" (click)="setPeriod('PM')">
+            PM
+          </button>
+        </div>
+      }
+    </div>
+    @if (inputMode() === 'dial') {
+      <div
+        #dial
+        class="md-time-picker--dial"
+        (pointerdown)="_dialDown($event)"
+        (pointermove)="_dialMove($event)"
+        (pointerup)="_dialUp($event)"
+      >
+        <div
+          class="md-time-picker--hand"
+          [style.height.px]="handLength()"
+          [style.rotate]="handAngle() + 'deg'"
+        >
+          <div class="md-time-picker--knob" [class.between]="betweenLabels()"></div>
+        </div>
+        <div class="md-time-picker--center"></div>
+        @for (item of dialItems(); track $index) {
+          <div
+            class="md-time-picker--dial-label"
+            [class.selected]="item.selected"
+            [style.left.%]="item.x"
+            [style.top.%]="item.y"
+          >
+            {{ item.label }}
+          </div>
+        }
+      </div>
+    }
+    <div class="md-time-picker--actions">
+      <button mdIconButton type="button" (click)="toggleInputMode()">
+        {{ inputMode() === 'dial' ? 'keyboard' : 'schedule' }}
+      </button>
+      <button mdButton type="button" class="text" (click)="cancel()">
+        {{ translations.general.cancel() }}
+      </button>
+      <button mdButton type="button" class="text" (click)="okay()">
+        {{ translations.general.ok() }}
+      </button>
+    </div>
+    </div>
+  </md-dialog-body>
+</dialog>

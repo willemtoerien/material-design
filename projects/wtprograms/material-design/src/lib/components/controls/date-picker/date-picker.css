@@ -1,0 +1,99 @@
+@layer components {
+  md-date-picker {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .md-date-picker--header {
+      display: inline-flex;
+      justify-content: space-between;
+      gap: 0.125rem;
+      overflow: hidden;
+    }
+
+    .md-date-picker--body {
+      position: relative;
+      display: inline-flex;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .md-date-picker--actions {
+      display: inline-flex;
+      gap: 0.25rem;
+      overflow: hidden;
+    }
+
+    :is(.md-date-picker--actions, md-dialog-actions) :first-child {
+      margin-inline-end: auto;
+    }
+
+    .md-date-picker--dropdown {
+      position: absolute;
+      inset: 0.5rem 0 0 0;
+      opacity: 0;
+      border-top: 0.0625rem solid var(--color-outline);
+      background-color: var(--color-surface-container);
+      transition:
+        transform var(--duration-exp-default-spatial) var(--ease-exp-default-spatial),
+        opacity var(--duration-exp-default-effects) var(--ease-exp-default-effects);
+      display: inline-grid;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      overflow-x: hidden;
+      overflow-y: auto;
+      pointer-events: none;
+      transform-origin: top;
+      transform: scaleY(0);
+
+      grid-template-columns: repeat(3, 1fr);
+
+      &[open] {
+        pointer-events: initial;
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      &.months {
+        overflow-y: hidden;
+      }
+    }
+
+    md-field {
+      min-width: 20rem;
+
+      .md-field--body {
+        cursor: pointer;
+      }
+
+      [mdFieldControl] {
+        text-align: start;
+        outline: 0;
+        cursor: inherit;
+      }
+    }
+
+    md-popover {
+      padding-block: 0.5rem;
+      padding-inline: 0.5rem;
+      border-start-start-radius: var(--radius-xs);
+      border-start-end-radius: var(--radius-xs);
+      border-end-start-radius: var(--radius-md);
+      border-end-end-radius: var(--radius-md);
+      background-color: var(--color-surface-container);
+      color: var(--color-on-surface-variant);
+      overflow: hidden;
+      box-shadow: var(--shadow-2);
+    }
+
+    &:has(md-popover:popover-open) md-field md-icon[mdFieldTrailing] {
+      transform: rotate(180deg);
+    }
+
+    md-dialog-body {
+      overflow-y: hidden !important;
+    }
+  }
+}

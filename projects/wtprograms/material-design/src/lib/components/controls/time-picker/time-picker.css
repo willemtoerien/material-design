@@ -1,0 +1,196 @@
+@layer components {
+  md-time-picker {
+    display: inline-flex;
+    flex-direction: column;
+
+    md-field {
+      min-width: 12rem;
+
+      .md-field--body {
+        cursor: pointer;
+      }
+
+      [mdFieldControl] {
+        text-align: start;
+        outline: 0;
+        cursor: inherit;
+      }
+    }
+
+    .md-time-picker--content {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .md-time-picker--headline {
+      color: var(--color-on-surface-variant);
+      font: var(--font-shorthand-label-md);
+      letter-spacing: var(--tracking-label-md);
+    }
+
+    .md-time-picker--selectors {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: center;
+      padding-inline-start: 0.125rem;
+    }
+
+    .md-time-picker--time {
+      width: 6rem;
+      height: 5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-container-highest);
+      color: var(--color-on-surface);
+      font: var(--font-shorthand-display-lg);
+      letter-spacing: var(--tracking-display-lg);
+      font-size: 3.5rem;
+      cursor: pointer;
+      transition:
+        background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+        color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+
+      &.selected {
+        background-color: var(--color-primary-container);
+        color: var(--color-on-primary-container);
+      }
+    }
+
+    input.md-time-picker--time {
+      cursor: text;
+
+      &:focus {
+        outline: 0.125rem solid var(--color-primary);
+      }
+    }
+
+    .md-time-picker--separator {
+      font: var(--font-shorthand-display-lg);
+      letter-spacing: var(--tracking-display-lg);
+      font-size: 3.5rem;
+      color: var(--color-on-surface);
+    }
+
+    .md-time-picker--period {
+      display: inline-flex;
+      flex-direction: column;
+      width: 3.25rem;
+      height: 5rem;
+      border: 0.0625rem solid var(--color-outline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+
+      button {
+        flex: 1;
+        border: none;
+        outline: none;
+        background-color: transparent;
+        color: var(--color-on-surface-variant);
+        font: var(--font-shorthand-title-sm);
+        letter-spacing: var(--tracking-title-sm);
+        cursor: pointer;
+
+        &:first-child {
+          border-bottom: 0.0625rem solid var(--color-outline);
+        }
+
+        &.selected {
+          background-color: var(--color-tertiary-container);
+          color: var(--color-on-tertiary-container);
+        }
+      }
+    }
+
+    .md-time-picker--dial {
+      position: relative;
+      width: 16rem;
+      height: 16rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-surface-container-highest);
+      align-self: center;
+      touch-action: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .md-time-picker--center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: -0.25rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-primary);
+      pointer-events: none;
+    }
+
+    .md-time-picker--hand {
+      position: absolute;
+      bottom: 50%;
+      left: calc(50% - 0.0625rem);
+      width: 0.125rem;
+      background-color: var(--color-primary);
+      transform-origin: bottom center;
+      pointer-events: none;
+    }
+
+    .md-time-picker--knob {
+      position: absolute;
+      top: -1.5rem;
+      left: calc(50% - 1.5rem);
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-primary);
+
+      &.between::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 0.25rem;
+        height: 0.25rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-on-primary);
+      }
+    }
+
+    .md-time-picker--dial-label {
+      position: absolute;
+      width: 3rem;
+      height: 3rem;
+      margin: -1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      color: var(--color-on-surface);
+      font: var(--font-shorthand-body-lg);
+      letter-spacing: var(--tracking-body-lg);
+      pointer-events: none;
+
+      &.selected {
+        color: var(--color-on-primary);
+      }
+    }
+
+    .md-time-picker--actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      [mdIconButton] {
+        margin-inline-end: auto;
+        color: var(--color-on-surface-variant);
+      }
+    }
+  }
+}

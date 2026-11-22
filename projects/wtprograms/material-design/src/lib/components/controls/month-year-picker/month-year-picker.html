@@ -1,0 +1,26 @@
+<md-button-group class="btn-gr-xs connected">
+  <button
+    mdIconButton
+    type="button"
+    class="ibtn-xs"
+    [selected]="false"
+    [disabled]="min() !== undefined && value() <= min()!"
+    (click)="value.set(value() - 1)"
+  >
+    chevron_left
+  </button>
+  <button mdButton type="button" class="text btn-xs" [selected]="false" (click)="open.set(!open())">
+    <ng-content />
+    <md-icon>keyboard_arrow_down</md-icon>
+  </button>
+  <button
+    mdIconButton
+    type="button"
+    class="ibtn-xs"
+    [selected]="false"
+    [disabled]="max() !== undefined && value() >= max()!"
+    (click)="value.set(value() + 1)"
+  >
+    chevron_right
+  </button>
+</md-button-group>

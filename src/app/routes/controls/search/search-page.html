@@ -1,0 +1,35 @@
+<app-properties-content>
+  <app-toggle #leading [value]="true">Leading icon</app-toggle>
+  <app-toggle #clearButton [value]="true">Clear button</app-toggle>
+  <app-toggle #fullscreenButton [value]="true">Fullscreen button</app-toggle>
+  <app-toggle #outlined>Outlined</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-search
+      #search
+      class="w-80"
+      [class.outlined]="outlined.value()"
+      placeholder="Search fruit"
+      [hasClearButton]="clearButton.value()"
+      [hasFullscreenButton]="fullscreenButton.value()"
+      [(value)]="value"
+      [(fullscreen)]="fullscreen"
+      (search)="searched.set($event)"
+    >
+      @if (leading.value()) {
+        <md-icon mdSearchLeading>search</md-icon>
+      }
+      <md-list>
+        <md-list-container>
+          @for (fruit of fruits(); track fruit) {
+            <button mdListItem type="button" (click)="pick(fruit, search)">{{ fruit }}</button>
+          } @empty {
+            <button mdListItem type="button" [disabled]="true">No results</button>
+          }
+        </md-list-container>
+      </md-list>
+    </md-search>
+
+    <span>Value: {{ value() }} | Searched: {{ searched() }} | Fullscreen: {{ fullscreen() }}</span>
+  </div>
+</app-properties-content>

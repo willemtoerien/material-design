@@ -1,0 +1,41 @@
+<app-properties-content>
+  <app-select
+    #mode
+    [values]="[
+      'bar-horizontal',
+      'bar-vertical',
+      'rail-horizontal',
+      'rail-vertical',
+      'drawer-bar',
+      'drawer-rail',
+    ]"
+    >Mode</app-select
+  >
+
+  <md-navigation [class]="mode.value() ?? 'bar-horizontal'">
+    <button
+      mdNavigationItem
+      [selected]="selected() === 'home'"
+      (click)="selected.set('home')"
+    >
+      <md-icon>home</md-icon>
+      Home
+    </button>
+    <button
+      mdNavigationItem
+      [selected]="selected() === 'search'"
+      (click)="selected.set('search')"
+    >
+      <md-icon>search</md-icon>
+      Search
+    </button>
+    <button
+      mdNavigationItem
+      [selected]="selected() === 'settings'"
+      (click)="selected.set('settings')"
+    >
+      <md-icon>settings</md-icon>
+      Settings
+    </button>
+  </md-navigation>
+</app-properties-content>

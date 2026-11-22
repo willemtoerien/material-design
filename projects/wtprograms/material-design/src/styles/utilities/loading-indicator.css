@@ -1,0 +1,19 @@
+@utility li-xs {
+  --loading-indicator-size: 2rem;
+}
+
+@utility li-sm {
+  --loading-indicator-size: 2.5rem;
+}
+
+@utility li-md {
+  --loading-indicator-size: 3.5rem;
+}
+
+@utility li-lg {
+  --loading-indicator-size: 6rem;
+}
+
+@utility li-xl {
+  --loading-indicator-size: 8.5rem;
+}

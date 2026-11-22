@@ -1,0 +1,31 @@
+<svg [attr.viewBox]="_vm().viewBox" preserveAspectRatio="none" focusable="false">
+  @for (d of _vm().trackPaths; track $index) {
+    <path class="track" [attr.d]="d" [attr.stroke-width]="_trackStrokePx()" />
+  }
+  @for (d of _vm().activePaths; track $index) {
+    <path class="active" [attr.d]="d" [attr.stroke-width]="_strokePx()" />
+  }
+  @if (_vm().stop; as stop) {
+    <circle class="stop" [attr.cx]="stop.cx" [attr.cy]="stop.cy" [attr.r]="stop.r" />
+  }
+</svg>
+<div
+  #strokeProbe
+  class="md-progress-indicator--probe"
+  style="width: var(--progress-indicator-stroke)"
+></div>
+<div
+  #trackStrokeProbe
+  class="md-progress-indicator--probe"
+  style="width: var(--progress-indicator-track-stroke)"
+></div>
+<div
+  #gapProbe
+  class="md-progress-indicator--probe"
+  style="width: var(--progress-indicator-gap)"
+></div>
+<div
+  #stopSizeProbe
+  class="md-progress-indicator--probe"
+  style="width: var(--progress-indicator-stop-size)"
+></div>

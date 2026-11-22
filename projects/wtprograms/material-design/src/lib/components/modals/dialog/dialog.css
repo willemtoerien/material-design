@@ -1,0 +1,199 @@
+@layer components {
+  [mdDialog] {
+    --dialog-scrim-color: var(--color-scrim);
+    --dialog-background-color: var(--color-surface-container);
+
+    background-color: transparent;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 1.5rem;
+    overflow: hidden;
+    color: inherit;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    transform-origin: top;
+
+    /* Closed state */
+    display: none;
+    opacity: 0;
+
+    /* Transitions for both open and close */
+    transition:
+      opacity var(--duration-exp-default-effects) var(--ease-std-default-effects),
+      display var(--duration-exp-default-effects) allow-discrete;
+
+    &[open] {
+      display: inline-flex;
+      opacity: 1;
+
+      .md-dialog--container {
+        transform: scaleY(100%) translateY(0);
+      }
+
+      @starting-style {
+        opacity: 0;
+        transform: scaleY(0%);
+
+        .md-dialog--container {
+          transform: scaleY(0%) translateY(-25%);
+        }
+      }
+    }
+
+    &[open][closing] {
+      opacity: 0;
+
+      .md-dialog--container {
+        transform: scaleY(0%) translateY(-25%);
+      }
+    }
+
+    &::backdrop {
+      display: none;
+    }
+
+    .md-dialog--scrim {
+      background-color: var(--color-scrim);
+      position: absolute;
+      inset: 0;
+      opacity: 0.32;
+    }
+
+    .md-dialog--container {
+      position: absolute;
+      padding-block: 1.5rem;
+      padding-inline: 1.5rem;
+      background-color: var(--dialog-background-color);
+      display: inline-flex;
+      flex-direction: column;
+      z-index: 1010;
+      margin: 1.5rem;
+      max-width: min(100%, 35rem);
+      min-width: min(100%, 17.5rem);
+      max-height: min(100%, 100dvh - 3rem);
+      gap: 1.5rem;
+      box-shadow: var(--shadow-3);
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      transform-origin: top;
+
+      transform: scaleY(0%) translateY(-25%);
+      transition: transform var(--duration-exp-default-spatial) var(--ease-std-default-spatial);
+    }
+
+    &[attention] .md-dialog--container {
+      transform: scale(1.05);
+    }
+
+    &[full-screen] {
+      padding: 0;
+
+      /* M3 full-screen dialog: a top bar with the dismiss affordance and
+         headline at the start and the confirming action at the end, content
+         below. https://m3.material.io/components/dialogs/guidelines */
+      .md-dialog--container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto 1fr;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1rem 1.5rem;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        min-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .md-dialog--header {
+        grid-row: 1;
+        grid-column: 1;
+      }
+
+      .md-dialog--headline-container,
+      .md-dialog--headline-container:has([mdDialogIcon]) {
+        flex-direction: row;
+      }
+
+      md-dialog-headline {
+        font: var(--font-shorthand-title-lg);
+        letter-spacing: var(--tracking-title-lg);
+      }
+
+      md-dialog-actions {
+        grid-row: 1;
+        grid-column: 2;
+      }
+
+      md-dialog-body {
+        grid-row: 2;
+        grid-column: 1 / span 2;
+        align-self: stretch;
+        justify-self: stretch;
+      }
+    }
+
+    md-dialog-headline {
+      flex-grow: 1;
+      font: var(--font-shorthand-headline-sm);
+      letter-spacing: var(--tracking-headline-sm);
+    }
+
+    [mdDialogIcon] {
+      &:is(img, svg) {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      &:is(md-icon) {
+        --icon-size: 2;
+        color: var(--color-secondary);
+      }
+    }
+
+    md-dialog-supporting-text {
+      color: var(--color-on-surface-variant);
+      font: var(--font-shorthand-body-sm);
+      letter-spacing: var(--tracking-body-sm);
+    }
+
+    md-dialog-body {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+
+    .md-dialog--header {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .md-dialog--headline-container {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 1rem;
+      align-items: center;
+
+      &:has([mdDialogIcon]) {
+        flex-direction: column;
+      }
+    }
+
+    md-dialog-actions {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 0.25rem;
+      justify-content: flex-end;
+    }
+  }
+}

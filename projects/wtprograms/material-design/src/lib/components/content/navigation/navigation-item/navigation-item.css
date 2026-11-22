@@ -1,0 +1,124 @@
+@layer components {
+  [mdNavigationItem] {
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    display: inline-flex;
+    flex-direction: var(--navigation-item-flex-direction);
+    justify-content: var(--navigation-item-justify-content);
+    align-items: center;
+    gap: var(--navigation-item-gap);
+    padding-block: var(--navigation-item-padding-block);
+    padding-inline: var(--navigation-item-padding-inline);
+    border-radius: var(--navigation-item-border-radius);
+    color: var(--navigation-item-color);
+    cursor: pointer;
+    isolation: isolate;
+    white-space: nowrap;
+    outline: none;
+
+    font: var(--navigation-item-font);
+    letter-spacing: var(--navigation-item-letter-spacing);
+
+    height: var(--navigation-item-height);
+    width: var(--navigation-item-width);
+    min-width: 3.5rem;
+    flex-shrink: 1;
+
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      padding var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+    img,
+    svg {
+      max-height: 1.5rem;
+    }
+
+    md-icon {
+      color: var(--navigation-item-icon-color);
+      --icon-size: 1.5;
+    }
+
+    md-avatar {
+      --avatar-size: 1.5rem;
+      --avatar-font: var(--font-shorthand-label-sm);
+      --avatar-letter-spacing: var(--tracking-label-sm);
+      --avatar-selected-border-radius: var(--radius-md);
+      --avatar-active-border-radius: var(--radius-sm);
+    }
+
+    md-badge {
+      margin-inline-start: auto;
+    }
+
+    /* A single badge on the icon: over the icon by default, moved to the
+       trailing edge of the item by the drawer modes. */
+    md-icon[badge] {
+      position: var(--navigation-item-icon-badge-host-position, relative);
+
+      &::after {
+        top: var(--navigation-item-icon-badge-top, 0);
+      }
+
+      &:not([badge-dot])::after {
+        inset-inline-start: var(--navigation-item-icon-badge-inset-inline-start, 50%);
+        inset-inline-end: var(--navigation-item-icon-badge-inset-inline-end, auto);
+        translate: var(--navigation-item-icon-badge-translate, 0 -50%);
+      }
+
+      &[badge-dot]::after {
+        inset-inline-start: auto;
+        inset-inline-end: var(--navigation-item-icon-badge-dot-inset-inline-end, 0);
+        translate: var(--navigation-item-icon-badge-dot-translate, 50% -50%);
+      }
+    }
+
+    .md-navigation-item--container {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      margin-inline: auto;
+      height: var(--navigation-item-container-height);
+      width: var(--navigation-item-container-width);
+      border-radius: var(--navigation-item-container-border-radius);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: var(--navigation-item-container-background-color);
+        transition: background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+      }
+    }
+  }
+}
+
+@layer utilities {
+  [mdNavigationItem] {
+    &[selected='true'] {
+      --navigation-item-icon-color: var(--navigation-item-selected-icon-color);
+      --navigation-item-color: var(--navigation-item-selected-color);
+      --navigation-item-container-background-color: var(
+        --navigation-item-container-selected-background-color
+      );
+      .md-navigation-item--container::before,
+      md-tint,
+      md-ripple {
+        animation: container-margin var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+      }
+    }
+  }
+}
+
+@keyframes container-margin {
+  0% {
+    margin-inline: 0;
+  }
+  50% {
+    margin-inline: var(--navigation-item-container-margin);
+  }
+  100% {
+    margin-inline: 0;
+  }
+}

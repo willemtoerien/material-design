@@ -1,0 +1,20 @@
+<app-properties-content>
+  <app-select #layout [values]="['multi-browse', 'hero', 'uncontained']">Layout</app-select>
+  <app-toggle #vertical>Vertical</app-toggle>
+
+  <div class="flex flex-col items-stretch gap-6 p-10">
+    <md-carousel
+      [layout]="layout.value() ?? 'multi-browse'"
+      [vertical]="vertical.value()"
+      [style.--carousel-height]="vertical.value() ? '28rem' : null"
+      style="width: 42rem; max-width: 100%"
+    >
+      @for (slide of slides; track slide.label) {
+        <md-carousel-item>
+          <div class="h-full w-full" [style.background]="slide.gradient"></div>
+          <span mdCarouselLabel>{{ slide.label }}</span>
+        </md-carousel-item>
+      }
+    </md-carousel>
+  </div>
+</app-properties-content>

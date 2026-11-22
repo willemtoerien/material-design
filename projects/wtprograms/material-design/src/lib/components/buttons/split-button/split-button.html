@@ -1,0 +1,6 @@
+<md-button-group [class]="groupClass()">
+  <ng-content />
+</md-button-group>
+<md-menu [for]="iconButtonElement()" area="block-end span-inline-end">
+  <ng-content select="md-list-container" />
+</md-menu>

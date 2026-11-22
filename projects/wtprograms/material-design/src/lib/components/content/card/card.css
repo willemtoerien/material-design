@@ -1,0 +1,153 @@
+@layer components {
+  md-card,
+  [mdCard] {
+    --card-border: 0.0625rem solid var(--color-outline-variant);
+    --card-disabled-border: 0.0625rem solid var(--color-disabled-border);
+    --card-box-shadow-hover: var(--shadow-0);
+    --card-background-color: var(--color-surface);
+    --card-disabled-background-color: transparent;
+    --card-color: var(--color-on-surface);
+    --card-supporting-text-color: var(--color-on-surface-variant);
+    --card-box-shadow: var(--card-box-shadow-default);
+
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    background-color: var(--card-background-color);
+    color: var(--card-color);
+    outline: none;
+    border: var(--card-border);
+    box-shadow: var(--card-box-shadow);
+    text-align: start;
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      box-shadow var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border-radius var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      height var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      padding-inline var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+    .md-card--content {
+      display: inline-flex;
+      border-radius: inherit;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    md-card-leading,
+    md-card-trailing {
+      display: inline-flex;
+      flex-direction: column;
+
+      > * {
+        border-radius: inherit;
+      }
+
+      :is(img) {
+        object-fit: cover;
+      }
+    }
+
+    hr {
+      width: 100%;
+      border-color: var(--color-outline-variant);
+      margin-block: 1rem;
+    }
+  }
+}
+
+@layer utilities {
+  md-card,
+  [mdCard] {
+    &.elevated {
+      --card-box-shadow-default: var(--shadow-1);
+      --card-box-shadow-hover: var(--shadow-2);
+      --card-box-shadow-active: var(--shadow-1);
+      --card-background-color: var(--color-surface-container-low);
+      --card-disabled-background-color: var(--color-disabled-background);
+      --card-border: none;
+      --card-disabled-border: none;
+    }
+
+    &.filled {
+      --card-box-shadow-default: var(--shadow-0);
+      --card-box-shadow-hover: var(--shadow-1);
+      --card-box-shadow-active: var(--shadow-0);
+      --card-background-color: var(--color-surface-container-highest);
+      --card-disabled-background-color: var(--color-disabled-background);
+      --card-border: none;
+      --card-disabled-border: none;
+    }
+
+    &.outlined {
+      --card-border: 0.0625rem solid var(--color-outline-variant);
+      --card-disabled-border: 0.0625rem solid var(--color-disabled-border);
+      --card-box-shadow-hover: var(--shadow-0);
+      --card-background-color: var(--color-surface);
+      --card-disabled-background-color: transparent;
+      --card-color: var(--color-on-surface);
+      --card-supporting-text-color: var(--color-on-surface-variant);
+      --card-box-shadow: var(--card-box-shadow-default);
+    }
+
+    &[disabled] {
+      --card-background-color: var(--card-disabled-background-color);
+      --card-border: var(--card-disabled-border);
+      --card-color: var(--color-disabled-text);
+      --card-supporting-text-color: var(--color-disabled-text);
+      box-shadow: none;
+    }
+
+    &.vertical {
+      flex-direction: row;
+
+      md-card-leading {
+        border-start-start-radius: inherit;
+        border-end-start-radius: inherit;
+      }
+
+      md-card-trailing {
+        border-start-end-radius: inherit;
+        border-end-end-radius: inherit;
+      }
+    }
+
+    &:not(.vertical) {
+      md-card-leading {
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
+      }
+      md-card-trailing {
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
+      }
+    }
+  }
+
+  md-card:not([force-interactive]) {
+    > md-ripple,
+    > md-tint,
+    > md-focus-ring {
+      display: none;
+    }
+  }
+
+  md-card[force-interactive] {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [mdCard] {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      --card-box-shadow: var(--card-box-shadow-hover);
+    }
+
+    &:active {
+      --card-box-shadow: var(--card-box-shadow-active);
+    }
+  }
+}

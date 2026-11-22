@@ -1,0 +1,55 @@
+<app-properties-content>
+  <app-select #variant value="outlined" [values]="['elevated', 'filled', 'outlined']"
+    >Variant</app-select
+  >
+  <app-toggle #forceInteractive>Force Interactive</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+  <app-toggle #leading>Leading</app-toggle>
+  <app-toggle #trailing>Trailing</app-toggle>
+  <app-toggle #vertical>Vertical</app-toggle>
+
+  <md-card
+    [forceInteractive]="forceInteractive.value()"
+    [class]="variant.value()"
+    [class.vertical]="vertical.value()"
+    [disabled]="disabled.value()"
+  >
+    @if (leading.value()) {
+      <md-card-leading>
+        <img src="https://via.placeholder.com/200x20" alt="Leading" />
+      </md-card-leading>
+    }
+    <div class="p-2">
+      Dolor sunt incididunt commodo irure ex ipsum cillum incididunt tempor. Minim mollit nostrud eu
+      nulla. Veniam culpa amet laboris mollit dolore occaecat ea minim do esse sit. Incididunt eu
+      veniam do quis qui tempor enim culpa cupidatat dolore et non commodo.
+    </div>
+    @if (trailing.value()) {
+      <md-card-trailing>
+        <img src="https://via.placeholder.com/200x20" alt="Trailing" />
+      </md-card-trailing>
+    }
+  </md-card>
+  <button
+    mdCard
+    [class]="variant.value()"
+    [disabled]="disabled.value()"
+    [class.vertical]="vertical.value()"
+  >
+    @if (leading.value()) {
+      <md-card-leading>
+        <img src="https://via.placeholder.com/200x20" alt="Leading" />
+      </md-card-leading>
+    }
+    <div class="p-2">
+      Dolor sunt incididunt commodo irure ex ipsum cillum incididunt tempor. Minim mollit nostrud eu
+      nulla. Veniam culpa amet laboris mollit dolore occaecat ea minim do esse sit. Incididunt eu
+      veniam do quis qui tempor enim culpa cupidatat dolore et non commodo.
+    </div>
+    @if (trailing.value()) {
+      <md-card-trailing>
+        <img src="https://via.placeholder.com/200x20" alt="Trailing" />
+      </md-card-trailing>
+    }
+  </button>
+</app-properties-content>

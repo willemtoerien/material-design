@@ -1,0 +1,9 @@
+@theme {
+  --opacity-state-hover: 0.08;
+  --opacity-state-focus: 0.12;
+  --opacity-state-pressed: 0.12;
+  --opacity-state-dragged: 0.16;
+  --opacity-disabled-background: 0.12;
+  --opacity-disabled-border: 0.12;
+  --opacity-disabled-color: 0.38;
+}

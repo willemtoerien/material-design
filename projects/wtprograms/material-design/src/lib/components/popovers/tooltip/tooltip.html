@@ -1,0 +1,12 @@
+<md-popover
+  [for]="_triggerElement()"
+  [trigger]="trigger()"
+  [area]="area()"
+  [closeOnMouseLeave]="closeOnMouseLeave()"
+  [openDelay]="500"
+  [closeDelay]="200"
+>
+  <ng-content select="md-tooltip-headline" />
+  <ng-content />
+  <ng-content select="[mdButton]" />
+</md-popover>

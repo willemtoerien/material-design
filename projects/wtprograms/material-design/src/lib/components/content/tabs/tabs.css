@@ -1,0 +1,53 @@
+@layer components {
+  md-tabs {
+    position: relative;
+    display: inline-flex;
+    gap: 0.25rem;
+
+    .md-tabs--indicator {
+      position: absolute;
+      bottom: 0;
+      background-color: var(--color-primary);
+      height: var(--tabs-indicator-height);
+      border-start-start-radius: var(--tabs-indicator-border-radius);
+      border-start-end-radius: var(--tabs-indicator-border-radius);
+      transition:
+        inset-inline-start var(--duration-exp-default-spatial) var(--ease-exp-default-spatial),
+        width var(--duration-exp-default-spatial) var(--ease-exp-default-spatial);
+    }
+
+    &:not([secondary]) {
+      --tabs-indicator-height: 0.1875rem;
+      --tabs-indicator-border-radius: 0.1875rem;
+      --tabs-tab-item-flex-direction: column;
+      --tabs-tab-item-font: var(--font-shorthand-label-sm);
+      --tabs-tab-item-letter-spacing: var(--tracking-label-sm);
+      --tabs-tab-item-gap: 0.25rem;
+    }
+
+    &[secondary] {
+      --tabs-tab-item-flex-direction: row;
+      --tabs-indicator-height: 0.125rem;
+      --tabs-indicator-border-radius: 0;
+      --tabs-tab-item-font: var(--font-shorthand-label-lg);
+      --tabs-tab-item-letter-spacing: var(--tracking-label-lg);
+      --tabs-tab-item-gap: 0.5rem;
+
+      /* Secondary tabs flow the badge after the label instead of over the icon. */
+      [mdTabItem]:has(md-icon[badge]) {
+        padding-inline-end: 2.5rem;
+      }
+
+      [mdTabItem] md-icon[badge] {
+        position: static;
+
+        &::after {
+          top: 50%;
+          inset-inline-start: auto;
+          inset-inline-end: 1rem;
+          translate: 0 -50%;
+        }
+      }
+    }
+  }
+}

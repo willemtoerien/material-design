@@ -1,0 +1,12 @@
+@layer base {
+  *:is(:disabled, [disabled='true']) {
+    pointer-events: none;
+    box-shadow: none;
+    color: var(--color-disabled-text);
+
+    img,
+    svg {
+      filter: grayscale(100%);
+    }
+  }
+}

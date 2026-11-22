@@ -1,0 +1,56 @@
+<div class="md-slider--bar md-slider--bar-1">
+  @if (!range() && activeStartIcon()) {
+    <md-icon class="md-slider--icon md-slider--icon-start">{{ activeStartIcon() }}</md-icon>
+  }
+  @if (!range() && activeEndIcon()) {
+    <md-icon class="md-slider--icon md-slider--icon-end">{{ activeEndIcon() }}</md-icon>
+  }
+</div>
+<div class="md-slider--bar md-slider--bar-2">
+  @if (!range() && inactiveStartIcon()) {
+    <md-icon class="md-slider--icon md-slider--icon-start">{{ inactiveStartIcon() }}</md-icon>
+  }
+  @if (!range() && inactiveEndIcon()) {
+    <md-icon class="md-slider--icon md-slider--icon-end">{{ inactiveEndIcon() }}</md-icon>
+  }
+</div>
+<div class="md-slider--bar md-slider--bar-3"></div>
+
+<div class="md-slider--step-dots md-slider--step-dots-1"></div>
+<div class="md-slider--step-dots md-slider--step-dots-2"></div>
+<div class="md-slider--step-dots md-slider--step-dots-3"></div>
+
+<input
+  #rangeInput
+  [value]="value1()"
+  (input)="input1Change($event)"
+  [min]="mdMin()"
+  [max]="mdMax()"
+  [step]="step()"
+  type="range"
+  class="md-slider--input-1"
+  (mousemove)="pointerMove1($event)"
+  (touchmove)="touchMove1($event)"
+  [disabled]="disabled()"
+/>
+<div class="md-slider--handle md-slider--handle-1">
+  <div #tooltip class="md-slider--handle-tooltip">{{ value1() }}</div>
+</div>
+@if (range()) {
+  <input
+    #rangeInput
+    [value]="value2()"
+    (input)="input2Change($event)"
+    [min]="mdMin()"
+    [max]="mdMax()"
+    [step]="step()"
+    type="range"
+    class="md-slider--input-2"
+    (mousemove)="pointerMove2($event)"
+    (touchmove)="touchMove2($event)"
+    [disabled]="disabled()"
+  />
+  <div class="md-slider--handle md-slider--handle-2">
+    <div #tooltip class="md-slider--handle-tooltip">{{ value2() }}</div>
+  </div>
+}

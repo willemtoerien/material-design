@@ -1,0 +1,7 @@
+@layer components {
+  md-list {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+}

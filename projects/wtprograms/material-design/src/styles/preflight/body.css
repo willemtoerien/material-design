@@ -1,0 +1,8 @@
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font: var(--font-shorthand-body-md);
+    letter-spacing: var(--tracking-body-md);
+  }
+}

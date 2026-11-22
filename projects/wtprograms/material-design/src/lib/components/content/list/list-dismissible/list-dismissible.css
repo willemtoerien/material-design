@@ -1,0 +1,57 @@
+@layer components {
+  md-list-dismissible {
+    --list-dismissible-background-color: var(--color-error);
+    --list-dismissible-color: var(--color-on-error);
+    --list-dismissible-icon-size: 1.25;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    touch-action: pan-y;
+
+    .md-list-dismissible--background {
+      position: absolute;
+      inset-block: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: clip;
+      border-radius: var(--radius-full);
+      background-color: var(--list-dismissible-background-color);
+      color: var(--list-dismissible-color);
+
+      md-icon {
+        --icon-size: var(--list-dismissible-icon-size);
+        transition: opacity var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+      }
+    }
+
+    &[side='left'] .md-list-dismissible--background {
+      left: 0;
+    }
+
+    &[side='right'] .md-list-dismissible--background {
+      right: 0;
+    }
+
+    .md-list-dismissible--content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &[dragging] {
+      user-select: none;
+    }
+
+    &:not([dragging]) {
+      .md-list-dismissible--content {
+        transition: translate var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+      }
+
+      .md-list-dismissible--background {
+        transition: width var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+      }
+    }
+  }
+}

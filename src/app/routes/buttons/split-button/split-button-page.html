@@ -1,0 +1,33 @@
+<app-properties-content>
+  <app-select #variant [values]="['filled', 'tonal', 'outlined', 'elevated', 'text']"
+    >Variant</app-select
+  >
+  <app-select #size [values]="['xs', 'sm', 'md', 'lg', 'xl']">Size</app-select>
+  <app-toggle #disabled>Disabled</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-split-button
+      [class]="(variant.value() ?? 'filled') + ' ' + (size.value() ?? 'sm')"
+      [disabled]="disabled.value()"
+    >
+      <button mdButton (click)="lastAction.set('Save')">Save</button>
+      <button mdIconButton>arrow_drop_down</button>
+      <md-list-container>
+        <button mdListItem (click)="lastAction.set('Save as copy')">
+          <md-icon mdListItemLeading>file_copy</md-icon>
+          Save as copy
+        </button>
+        <button mdListItem (click)="lastAction.set('Save as template')">
+          <md-icon mdListItemLeading>dashboard_customize</md-icon>
+          Save as template
+        </button>
+        <button mdListItem (click)="lastAction.set('Export')">
+          <md-icon mdListItemLeading>ios_share</md-icon>
+          Export
+        </button>
+      </md-list-container>
+    </md-split-button>
+
+    <span>Last action: {{ lastAction() }}</span>
+  </div>
+</app-properties-content>

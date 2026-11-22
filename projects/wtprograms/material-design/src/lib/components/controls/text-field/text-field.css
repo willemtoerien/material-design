@@ -1,0 +1,61 @@
+@layer components {
+  md-text-field {
+    display: inline-flex;
+
+    input,
+    textarea {
+      display: inline-flex;
+      appearance: none;
+      margin: 0;
+      padding: 0;
+      padding-inline: 0;
+      padding-block: 0;
+      border: 0;
+      outline: none;
+      background-color: transparent;
+      color: inherit;
+      caret-color: var(--field-label-color, currentColor);
+      overflow: hidden;
+      font-family: inherit;
+      font-weight: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      box-sizing: border-box;
+      field-sizing: content;
+      flex-grow: 1;
+
+      &::placeholder {
+        color: currentColor;
+        opacity: 1;
+      }
+
+      &::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      &::-webkit-search-decoration,
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        display: none;
+      }
+
+      &[type='number'] {
+        -moz-appearance: textfield;
+      }
+    }
+    textarea {
+      resize: none;
+      height: 100%;
+    }
+
+    md-field:is([variant='filled']:not(:has(md-field-label, [mdFieldLabel])), [variant='outlined'])
+      textarea {
+      padding-top: 0.5rem !important;
+    }
+  }
+}

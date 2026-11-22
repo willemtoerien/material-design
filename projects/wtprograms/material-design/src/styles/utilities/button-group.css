@@ -1,0 +1,24 @@
+@utility btn-gr-xs {
+  --button-group-gap: 1.125rem;
+  --button-group-button-border-radius: var(--radius-xs);
+}
+
+@utility btn-gr-sm {
+  --button-group-gap: 0.75rem;
+  --button-group-button-border-radius: var(--radius-xs);
+}
+
+@utility btn-gr-md {
+  --button-group-gap: 0.5rem;
+  --button-group-button-border-radius: var(--radius-sm);
+}
+
+@utility btn-gr-lg {
+  --button-group-gap: 0.5rem;
+  --button-group-button-border-radius: var(--radius-lg);
+}
+
+@utility btn-gr-xl {
+  --button-group-gap: 0.5rem;
+  --button-group-button-border-radius: var(--radius-lgi);
+}

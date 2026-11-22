@@ -1,0 +1,27 @@
+<app-properties-content>
+  <app-toggle #switch [value]="false">Switch</app-toggle>
+  <app-toggle #indeterminate [value]="false">Indeterminate</app-toggle>
+  <app-toggle #error [value]="false">Error</app-toggle>
+  <app-toggle #disabled [value]="false">Disabled</app-toggle>
+  <app-toggle #uncheckedIcon [value]="false">Unchecked Icon</app-toggle>
+  <app-toggle #checkedIcon [value]="false">Checked Icon</app-toggle>
+  <app-toggle #indeterminateIcon [value]="false">Indeterminate Icon</app-toggle>
+
+  <md-check
+    [switch]="switch.value()"
+    [(indeterminate)]="indeterminate.value"
+    [error]="error.value()"
+    [disabled]="disabled.value()"
+  >
+    @if (uncheckedIcon.value()) {
+      <md-icon mdCheckUncheckedIcon>close</md-icon>
+    }
+    @if (checkedIcon.value()) {
+      <md-icon mdCheckCheckedIcon>check</md-icon>
+    }
+    @if (indeterminateIcon.value()) {
+      <md-icon mdCheckIndeterminateIcon>home</md-icon>
+    }
+    This is a check.
+  </md-check>
+</app-properties-content>

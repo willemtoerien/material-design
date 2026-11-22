@@ -1,0 +1,52 @@
+@utility av-xs {
+  --avatar-size: 2rem;
+  --avatar-font: var(--font-shorthand-label-sm);
+  --avatar-letter-spacing: var(--tracking-label-sm);
+  --avatar-selected-border-radius: var(--radius-md);
+  --avatar-active-border-radius: var(--radius-sm);
+}
+
+@utility av-sm {
+  --avatar-size: 2.5rem;
+  --avatar-font: var(--font-shorthand-label-lg);
+  --avatar-letter-spacing: var(--tracking-label-lg);
+  --avatar-selected-border-radius: var(--radius-md);
+  --avatar-active-border-radius: var(--radius-sm);
+}
+
+@utility av-md {
+  --avatar-size: 3.5rem;
+  --avatar-font: var(--font-shorthand-title-md);
+  --avatar-letter-spacing: var(--tracking-title-md);
+  --avatar-selected-border-radius: var(--radius-lg);
+  --avatar-active-border-radius: var(--radius-md);
+}
+
+@utility av-lg {
+  --avatar-size: 6rem;
+  --avatar-font: var(--font-shorthand-headline-sm);
+  --avatar-letter-spacing: var(--tracking-headline-sm);
+  --avatar-selected-border-radius: var(--radius-xl);
+  --avatar-active-border-radius: var(--radius-lg);
+}
+
+@utility av-xl {
+  --avatar-size: 8.5rem;
+  --avatar-font: var(--font-shorthand-headline-md);
+  --avatar-letter-spacing: var(--tracking-headline-md);
+  --avatar-selected-border-radius: var(--radius-xl);
+  --avatar-active-border-radius: var(--radius-lg);
+}
+
+@utility av-loading {
+  .md-avatar--container {
+    mask-image: var(--shape-loading-indicator);
+    -webkit-mask-image: var(--shape-loading-indicator);
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-size: contain;
+  }
+}

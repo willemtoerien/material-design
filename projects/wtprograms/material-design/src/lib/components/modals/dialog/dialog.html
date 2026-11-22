@@ -1,0 +1,12 @@
+<div class="md-dialog--scrim" (click)="requireAttention$.next($event)"></div>
+<div #container class="md-dialog--container">
+  <div class="md-dialog--header">
+    <div class="md-dialog--headline-container">
+      <ng-content select="[mdDialogIcon]" />
+      <ng-content select="md-dialog-headline" />
+    </div>
+    <ng-content select="md-dialog-supporting-text" />
+  </div>
+  <ng-content select="md-dialog-body" />
+  <ng-content select="md-dialog-actions" />
+</div>

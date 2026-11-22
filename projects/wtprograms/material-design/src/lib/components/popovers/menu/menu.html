@@ -1,0 +1,11 @@
+<md-popover
+  [for]="_triggerElement()"
+  [area]="_isTriggerListItem() ? 'inline-end span-block-end' : area()"
+  [trigger]="trigger()"
+  [style.margin-inline-start.rem]="_isTriggerListItem() ? -0.75 : null"
+  [style.margin-top.rem]="_isTriggerListItem() ? -0.5 : null"
+>
+  <md-list role="menu">
+    <ng-content />
+  </md-list>
+</md-popover>

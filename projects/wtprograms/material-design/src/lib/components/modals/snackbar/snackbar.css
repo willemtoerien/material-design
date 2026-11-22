@@ -1,0 +1,123 @@
+@layer components {
+  md-snackbar,
+  [mdSnackbar] {
+    position: fixed;
+    inset-block: auto 1rem;
+    inset-inline: 0;
+    max-width: calc(min(100%, 40rem) - 2rem);
+    max-height: calc(100% - 1.5rem);
+    margin-inline: auto;
+    box-shadow: var(--shadow-2);
+    background-color: var(--color-inverse-surface);
+    color: var(--color-inverse-on-surface);
+    border-radius: var(--radius-sm);
+    align-items: center;
+    min-height: 3rem;
+    font: var(--font-shorthand-body-md);
+    letter-spacing: var(--tracking-body-md);
+    overflow: hidden;
+    padding-block: 0.25rem;
+    transform-origin: bottom;
+
+    &[anchored] {
+      position: static;
+      inset: auto;
+      margin-inline: 0;
+      max-width: min(24rem, calc(100dvw - 2rem));
+    }
+
+    .md-snackbar--container {
+      display: inline-flex;
+      width: 100%;
+      padding-inline: 1rem;
+      overflow: hidden;
+      flex-direction: row;
+      align-items: center;
+      opacity: 1;
+      gap: 0.75rem;
+
+      &:has([mdButton], [mdIconButton]) {
+        padding-inline-end: 0.5rem;
+      }
+    }
+
+    .md-snackbar--text {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .md-snackbar--actions {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 0.5rem;
+    }
+
+    &[multiline] .md-snackbar--text {
+      white-space: normal;
+    }
+
+    [mdButton] {
+      background-color: transparent;
+      color: var(--color-inverse-primary);
+
+      &:hover,
+      &:active {
+        color: var(--color-inverse-primary);
+      }
+    }
+
+    [mdIconButton] {
+      color: var(--color-inverse-on-surface);
+
+      &:hover,
+      &:active {
+        color: var(--color-inverse-on-surface);
+      }
+    }
+
+    /* Closed state */
+    display: none;
+    opacity: 0;
+    transform: scaleY(0%);
+
+    /* Transitions for both open and close */
+    transition:
+      opacity var(--duration-exp-default-effects) var(--ease-std-default-spatial),
+      transform var(--duration-exp-default-spatial) var(--ease-exp-default-spatial),
+      display var(--duration-exp-default-effects) allow-discrete;
+
+    &[disable-close-animation] {
+      transition: none;
+    }
+
+    &:popover-open {
+      display: inline-flex;
+      opacity: 1;
+      transform: scaleY(100%);
+
+      @starting-style {
+        opacity: 0;
+        transform: scaleY(0%);
+      }
+    }
+
+    &[anchored][data-open] {
+      display: inline-flex;
+      opacity: 1;
+      transform: scaleY(100%);
+
+      @starting-style {
+        opacity: 0;
+        transform: scaleY(0%);
+      }
+    }
+  }
+
+  [mdSnackbar] {
+    cursor: pointer;
+    user-select: none;
+    border: 0;
+    text-align: start;
+  }
+}

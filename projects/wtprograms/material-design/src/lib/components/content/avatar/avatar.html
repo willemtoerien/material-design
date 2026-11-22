@@ -1,0 +1,10 @@
+<div class="md-avatar--container">
+  @if (src()) {
+    <img [attr.src]="src()" />
+  } @else {
+    <ng-content />
+  }
+</div>
+<md-tint />
+<md-focus-ring />
+<md-ripple />

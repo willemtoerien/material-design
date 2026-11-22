@@ -1,0 +1,44 @@
+@layer components {
+  md-icon {
+    --icon-filled: 0;
+    --icon-weight: var(--font-weight-rg);
+
+    --_size-rem: calc(var(--icon-size) * 1rem);
+    --_size: calc(var(--icon-size, 24) / 16);
+
+    width: var(--_size-rem);
+    max-width: var(--_size-rem);
+    height: var(--_size-rem);
+    max-height: var(--_size-rem);
+
+    font-size: var(--_size-rem);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    vertical-align: middle;
+    user-select: none;
+    line-height: 1;
+    text-align: center;
+    font-style: normal;
+    text-transform: none;
+    font-family: var(--font-icon);
+    font-weight: var(--icon-weight);
+    font-variation-settings:
+      'FILL' var(--icon-filled),
+      'wght' var(--icon-weight),
+      'GRAD' 0,
+      'opsz' clamp(20, var(--_size), 48);
+    transition: all var(--duration-exp-default-effects) var(--ease-exp-slow-spatial);
+  }
+}
+
+@layer utilities {
+  md-icon.filled,
+  *:is([mdSelected='true'], [selected='true']) md-icon {
+    --icon-filled: 1;
+  }
+
+  html[dir='rtl'] md-icon:not(.no-flip) {
+    scale: -1 1;
+  }
+}

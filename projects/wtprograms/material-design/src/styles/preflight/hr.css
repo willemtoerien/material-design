@@ -1,0 +1,30 @@
+@layer base {
+  hr {
+    display: block;
+    margin-inline: 0;
+    margin-block: 0.25rem;
+    padding: 0;
+    border-color: var(--color-outline);
+  }
+}
+
+@layer utilities {
+  hr {
+    &.vertical {
+      max-width: 0.0625rem;
+      border-top: 0;
+      border-inline-start-style: solid;
+      border-inline-start-width: 0.0625rem;
+      flex-grow: 1;
+    }
+
+    &:not(.vertical) {
+      border-top-style: solid;
+      border-top-width: 0.0625rem;
+    }
+
+    &.variant {
+      border-color: var(--color-outline-variant);
+    }
+  }
+}

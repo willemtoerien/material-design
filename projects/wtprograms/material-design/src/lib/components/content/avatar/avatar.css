@@ -1,0 +1,148 @@
+@layer components {
+  md-avatar,
+  [mdAvatar] {
+    --avatar-size: 2.5rem;
+    --avatar-container-background-color: var(--color-primary-container);
+    --avatar-background-color: transparent;
+    --avatar-color: var(--color-on-primary-container);
+    --avatar-font: var(--font-shorthand-label-lg);
+    --avatar-letter-spacing: var(--tracking-label-lg);
+    --avatar-border-radius: calc(var(--avatar-size) / 2);
+    --avatar-selected-border-radius: var(--radius-md);
+    --avatar-active-border-radius: var(--radius-sm);
+
+    position: relative;
+    flex-shrink: 0;
+    flex-grow: 0;
+    outline: 0;
+    height: var(--avatar-size);
+    width: var(--avatar-size);
+    border-radius: var(--avatar-border-radius);
+    background-color: var(--avatar-background-color);
+    color: var(--avatar-color);
+    font: var(--avatar-font);
+    letter-spacing: var(--avatar-letter-spacing);
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border-radius var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      height var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      width var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      padding var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+    &:hover,
+    &:active {
+      color: var(--avatar-color);
+    }
+
+    .md-avatar--container {
+      background-color: var(--avatar-container-background-color);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      transition:
+        color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+        background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+      }
+    }
+
+    &.loading {
+      .md-avatar--container {
+        mask-image: var(--shape-loading-indicator);
+        -webkit-mask-image: var(--shape-loading-indicator);
+        mask-position: center;
+        -webkit-mask-position: center;
+        mask-repeat: no-repeat;
+        -webkit-mask-repeat: no-repeat;
+        mask-size: contain;
+        -webkit-mask-size: contain;
+      }
+    }
+
+    md-icon {
+      --icon-size: calc((var(--avatar-size) / 1rem) * 0.5);
+    }
+
+    &[selected='true'] {
+      --avatar-border-radius: var(--avatar-selected-border-radius);
+      --avatar-background-color: var(--color-primary);
+      --avatar-container-background-color: var(--color-primary);
+      --avatar-color: var(--color-on-primary);
+    }
+
+    &[disabled] {
+      --avatar-container-background-color: var(--color-disabled-background);
+      --avatar-background-color: var(--color-disabled-background);
+      --avatar-color: var(--color-disabled-text);
+    }
+  }
+
+  [mdAvatar] {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [mdAvatar] {
+    &:active {
+      --avatar-border-radius: var(--avatar-active-border-radius);
+    }
+  }
+}
+
+@layer utilities {
+  md-avatar:not([force-interactive]) {
+    > md-ripple,
+    > md-tint,
+    > md-focus-ring {
+      display: none;
+    }
+  }
+
+  md-avatar[force-interactive] {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [mdAvatar] {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover,
+    &:active {
+      color: var(--avatar-color);
+    }
+
+    &:hover {
+      --card-box-shadow: var(--card-box-shadow-hover);
+    }
+
+    &:active {
+      --card-box-shadow: var(--card-box-shadow-active);
+    }
+  }
+
+  md-avatar,
+  [mdAvatar] {
+    &[selected='true'] {
+      --avatar-border-radius: var(--avatar-selected-border-radius);
+      --avatar-background-color: var(--color-primary);
+      --avatar-container-background-color: var(--color-primary);
+      --avatar-color: var(--color-on-primary);
+    }
+
+    &[disabled] {
+      --avatar-container-background-color: var(--color-disabled-background);
+      --avatar-background-color: var(--color-disabled-background);
+      --avatar-color: var(--color-disabled-text);
+    }
+  }
+}

@@ -1,0 +1,43 @@
+<app-properties-content>
+  <app-select #variant value="standard" [values]="['filled', 'tonal', 'outlined', 'standard']"
+    >Variant</app-select
+  >
+  <app-select #size [values]="['ibtn-xs', 'ibtn-sm', 'ibtn-md', 'ibtn-lg', 'ibtn-xl']"
+    >Size</app-select
+  >
+  <app-select #width [values]="[undefined, 'ibtn-narrow', 'ibtn-wide']">Width</app-select>
+  <app-select #selected [values]="[undefined, true, false]">Selected</app-select>
+  <app-toggle #custom>Custom</app-toggle>
+  <app-select #loading [values]="[undefined, 'loading', 'progress']">Loading</app-select>
+
+  <ng-template #content>
+    @if (custom.value()) {
+      10
+    } @else {
+      home
+    }
+  </ng-template>
+
+  <button
+    mdIconButton
+    [selected]="selected.value()"
+    [class]="size.value() + ' ' + variant.value() + ' ' + width.value()"
+    [class.custom]="custom.value()"
+  >
+    @if (loading.value() === 'loading') {
+      <md-loading-indicator />
+    }
+    @if (loading.value() === 'progress') {
+      <md-progress-indicator type="circular" />
+    }
+    <ng-container *ngTemplateOutlet="content" />
+  </button>
+  <a
+    mdIconButton
+    href="#"
+    [selected]="selected.value()"
+    [class]="size.value() + ' ' + variant.value() + ' ' + width.value()"
+    [class.custom]="custom.value()"
+    ><ng-container *ngTemplateOutlet="content"
+  /></a>
+</app-properties-content>

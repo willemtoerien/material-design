@@ -1,0 +1,8 @@
+@layer base {
+  * {
+    @media (pointer: fine) {
+      scrollbar-color: var(--color-primary) transparent;
+      scrollbar-width: 0.25rem;
+    }
+  }
+}

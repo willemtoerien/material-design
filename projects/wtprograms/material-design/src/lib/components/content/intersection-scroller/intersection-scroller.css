@@ -1,0 +1,14 @@
+@layer components {
+  md-intersection-scroller {
+    display: inline-flex;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    > * {
+      width: 100%;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+    }
+  }
+}

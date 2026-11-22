@@ -1,0 +1,59 @@
+@utility motion-exp-fast-spatial {
+  transition-duration: var(--duration-exp-fast-spatial);
+  transition-timing-function: var(--ease-exp-fast-spatial);
+}
+
+@utility motion-exp-default-spatial {
+  transition-duration: var(--duration-exp-default-spatial);
+  transition-timing-function: var(--ease-exp-default-spatial);
+}
+
+@utility motion-exp-slow-spatial {
+  transition-duration: var(--duration-exp-slow-spatial);
+  transition-timing-function: var(--ease-exp-slow-spatial);
+}
+
+@utility motion-exp-fast-effects {
+  transition-duration: var(--duration-exp-fast-effects);
+  transition-timing-function: var(--ease-exp-fast-effects);
+}
+
+@utility motion-exp-default-effects {
+  transition-duration: var(--duration-exp-default-effects);
+  transition-timing-function: var(--ease-exp-default-effects);
+}
+
+@utility motion-exp-slow-effects {
+  transition-duration: var(--duration-exp-slow-effects);
+  transition-timing-function: var(--ease-exp-slow-effects);
+}
+
+@utility motion-std-fast-spatial {
+  transition-duration: var(--duration-std-fast-spatial);
+  transition-timing-function: var(--ease-std-fast-spatial);
+}
+
+@utility motion-std-default-spatial {
+  transition-duration: var(--duration-std-default-spatial);
+  transition-timing-function: var(--ease-std-default-spatial);
+}
+
+@utility motion-std-slow-spatial {
+  transition-duration: var(--duration-std-slow-spatial);
+  transition-timing-function: var(--ease-std-slow-spatial);
+}
+
+@utility motion-std-fast-effects {
+  transition-duration: var(--duration-std-fast-effects);
+  transition-timing-function: var(--ease-std-fast-effects);
+}
+
+@utility motion-std-default-effects {
+  transition-duration: var(--duration-std-default-effects);
+  transition-timing-function: var(--ease-std-default-effects);
+}
+
+@utility motion-std-slow-effects {
+  transition-duration: var(--duration-std-slow-effects);
+  transition-timing-function: var(--ease-std-slow-effects);
+}

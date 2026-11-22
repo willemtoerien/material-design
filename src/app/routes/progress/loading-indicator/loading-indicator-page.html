@@ -1,0 +1,6 @@
+<app-properties-content>
+  <app-select #size value="li-md" [values]="['li-xs', 'li-sm', 'li-md', 'li-lg', 'li-xl']"
+    >Size</app-select
+  >
+  <md-loading-indicator [class]="size.value()" />
+</app-properties-content>

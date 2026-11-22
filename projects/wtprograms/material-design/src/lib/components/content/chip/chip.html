@@ -1,0 +1,13 @@
+<ng-content />
+<md-ripple />
+<md-tint />
+<md-focus-ring />
+
+@if (closable() && !(_hostElement.tagName === 'BUTTON' || _hostElement.tagName === 'A')) {
+  <button type="button" class="md-chip--close">
+    <md-icon>close</md-icon>
+    <md-ripple />
+    <md-tint />
+    <md-focus-ring />
+  </button>
+}

@@ -1,0 +1,44 @@
+@layer components {
+  md-popover {
+    background: transparent;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+    font: var(--font-shorthand-body-md);
+    letter-spacing: var(--tracking-body-md);
+    border: none;
+    outline: none;
+    inset: auto;
+    max-height: fit-content;
+    min-height: 0;
+    white-space: wrap;
+    overflow: hidden;
+    transform-origin: top;
+
+    /* Closed state */
+    display: none;
+    opacity: 0;
+    transform: scaleY(0%);
+
+    /* Transitions for both open and close */
+    transition:
+      opacity var(--duration-exp-default-effects) var(--ease-std-default-spatial),
+      transform var(--duration-exp-default-spatial) var(--ease-exp-default-spatial),
+      display var(--duration-exp-default-effects) allow-discrete;
+
+    &:is([state='opening'], [state='opened'], [state='closing']) {
+      display: inline-flex;
+    }
+
+    &:is([state='opening'], [state='opened']) {
+      opacity: 1;
+      transform: scaleY(100%);
+
+      @starting-style {
+        opacity: 0;
+        transform: scaleY(0%);
+      }
+    }
+  }
+}

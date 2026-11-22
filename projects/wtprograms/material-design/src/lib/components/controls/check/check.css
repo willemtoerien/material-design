@@ -1,0 +1,295 @@
+@layer components {
+  md-check {
+    --check-icon-filled: 0;
+    --check-icon-size: 1.5;
+    --check-error-color: var(--color-error);
+    --check-unchecked-color: var(--color-on-surface-variant);
+    --check-checked-color: var(--color-primary);
+    --check-indeterminate-color: var(--color-primary);
+    --check-disabled-color: var(--color-disabled-text);
+
+    position: relative;
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    user-select: none;
+    color: var(--check-color);
+    transition: color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+
+    input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      outline: none;
+    }
+
+    md-icon {
+      --icon-filled: var(--check-icon-filled);
+      --icon-size: var(--check-icon-size);
+    }
+
+    img,
+    svg {
+      width: calc(var(--check-icon-size) * 1em);
+      height: calc(var(--check-icon-size) * 1em);
+    }
+
+    .md-check--track {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .md-check--container {
+      width: 2.5rem;
+      height: 2.5rem;
+      position: relative;
+      display: inline-flex;
+      border-radius: 1.25rem;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      transition: margin var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+    }
+
+    .md-check--handle {
+      width: 100%;
+      height: 100%;
+    }
+
+    &:is([state='checked'], [state='indeterminate']) {
+      --check-icon-filled: 1;
+    }
+
+    &[state='unchecked'] {
+      --check-color: var(--check-unchecked-color);
+    }
+
+    &[state='checked'] {
+      --check-color: var(--check-checked-color);
+    }
+
+    &[state='indeterminate'] {
+      --check-color: var(--check-indeterminate-color);
+    }
+
+    &[error] {
+      --check-color: var(--check-error-color);
+    }
+
+    &[disabled] {
+      --check-color: var(--check-disabled-color);
+    }
+  }
+
+  md-check:not([switch]) {
+    .md-check--track {
+      width: calc(var(--check-icon-size) * 1rem);
+      height: calc(var(--check-icon-size) * 1rem);
+    }
+
+    /* Extend the hit area to cover the state-layer circle overflowing the track. */
+    input {
+      inset: calc((2.5rem - var(--check-icon-size) * 1rem) / -2);
+      inset-inline-end: 0;
+    }
+
+    .md-check--handle {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      line-height: 1;
+    }
+
+    [icon],
+    [mdCheckCheckedIcon],
+    [mdCheckUncheckedIcon],
+    [mdCheckIndeterminateIcon] {
+      position: absolute;
+      margin: auto;
+      inset: 0;
+    }
+  }
+
+  md-check[switch] {
+    --check-icon-size: 1;
+
+    /* Extend the hit area to cover the state-layer circle overflowing the track. */
+    input {
+      inset-block: -0.25rem;
+    }
+
+    &[state='unchecked'] input {
+      inset-inline-start: -0.25rem;
+    }
+
+    [mdCheckCheckedIcon],
+    [mdCheckUncheckedIcon],
+    [mdCheckIndeterminateIcon],
+    [icon] {
+      position: absolute;
+      opacity: 0;
+      margin: auto;
+      inset: 0;
+    }
+
+    &[state='unchecked'] {
+      --switch-track-background-color: var(--color-surface-container-highest);
+      --switch-track-border-color: var(--color-outline);
+      --switch-handle-color: var(--color-surface-container-highest);
+      --switch-handle-background-color: var(--color-outline);
+      --switch-handle-size: 1rem;
+      --switch-container-margin-inline-start: -1.25rem;
+
+      --switch-error-track-background-color: var(--color-error-container);
+      --switch-error-track-border-color: var(--color-error);
+      --switch-error-handle-color: var(--color-error-container);
+      --switch-error-handle-background-color: var(--color-error);
+
+      --switch-disabled-track-background-color: transparent;
+      --switch-disabled-track-border-color: var(--color-disabled-border);
+      --switch-disabled-handle-color: transparent;
+      --switch-disabled-handle-background-color: var(--color-disabled-background);
+
+      [mdCheckUncheckedIcon] {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+
+      [mdCheckCheckedIcon] {
+        transform: rotate(-180deg);
+      }
+
+      [mdCheckIndeterminateIcon] {
+        transform: rotate(-90deg);
+      }
+
+      &:has([mdCheckUncheckedIcon]) {
+        --switch-handle-size: 1.5rem;
+      }
+    }
+
+    &[state='checked'] {
+      --switch-track-background-color: var(--color-primary);
+      --switch-track-border-color: var(--color-primary);
+      --switch-handle-color: var(--color-primary);
+      --switch-handle-background-color: var(--color-on-primary);
+      --switch-handle-size: 1.5rem;
+      --switch-container-margin-inline-start: 1.25rem;
+
+      --switch-error-track-background-color: var(--color-error);
+      --switch-error-track-border-color: var(--color-error);
+      --switch-error-handle-color: var(--color-error);
+      --switch-error-handle-background-color: var(--color-on-error);
+
+      --switch-disabled-track-background-color: transparent;
+      --switch-disabled-track-border-color: var(--color-disabled-border);
+      --switch-disabled-handle-color: var(--color-disabled-text);
+      --switch-disabled-handle-background-color: var(--color-disabled-background);
+
+      [mdCheckUncheckedIcon] {
+        transform: rotate(180deg);
+      }
+
+      [mdCheckCheckedIcon] {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+
+      [mdCheckIndeterminateIcon] {
+        transform: rotate(90deg);
+      }
+    }
+
+    &[state='indeterminate'] {
+      --switch-track-background-color: var(--color-primary-container);
+      --switch-track-border-color: var(--color-primary);
+      --switch-handle-color: var(--color-primary-container);
+      --switch-handle-background-color: var(--color-primary);
+      --switch-handle-size: 1.25rem;
+      --switch-container-margin-inline-start: 0;
+
+      --switch-error-track-background-color: var(--color-error-container);
+      --switch-error-track-border-color: var(--color-error);
+      --switch-error-handle-color: var(--color-error-container);
+      --switch-error-handle-background-color: var(--color-error);
+
+      --switch-disabled-track-background-color: transparent;
+      --switch-disabled-track-border-color: var(--color-disabled-border);
+      --switch-disabled-handle-color: var(--color-disabled-text);
+      --switch-disabled-handle-background-color: var(--color-disabled-background);
+
+      [mdCheckUncheckedIcon] {
+        transform: rotate(180deg);
+      }
+
+      [mdCheckCheckedIcon] {
+        transform: rotate(-180deg);
+      }
+
+      [mdCheckIndeterminateIcon] {
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    &[error] {
+      --switch-track-background-color: var(--switch-error-track-background-color);
+      --switch-track-border-color: var(--switch-error-track-border-color);
+      --switch-handle-color: var(--switch-error-handle-color);
+      --switch-handle-background-color: var(--switch-error-handle-background-color);
+    }
+
+    &[disabled] {
+      --switch-track-background-color: var(--switch-disabled-track-background-color);
+      --switch-track-border-color: var(--switch-disabled-track-border-color);
+      --switch-handle-color: var(--switch-disabled-handle-color);
+      --switch-handle-background-color: var(--switch-disabled-handle-background-color);
+    }
+
+    &:has(input:active) .md-check--handle {
+      --switch-handle-size: 1.75rem;
+    }
+
+    .md-check--track {
+      display: inline-flex;
+      width: 3.25rem;
+      height: 2rem;
+      border-radius: 1rem;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--switch-track-background-color);
+      border: 0.125rem solid var(--switch-track-border-color);
+      flex-shrink: 0;
+      outline: 0rem solid transparent;
+      outline-offset: 0rem;
+      transition: background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+    }
+
+    .md-check--container {
+      margin-inline-start: var(--switch-container-margin-inline-start);
+    }
+
+    .md-check--handle {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: var(--switch-handle-size);
+      height: var(--switch-handle-size);
+      border-radius: calc(var(--switch-handle-size) / 2);
+      background-color: var(--switch-handle-background-color);
+      color: var(--switch-handle-color);
+      transition:
+        color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+        background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+        height var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+        width var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+    }
+
+    &:has(input:active) .md-check--handle {
+      --switch-handle-size: 1.75rem;
+    }
+  }
+}

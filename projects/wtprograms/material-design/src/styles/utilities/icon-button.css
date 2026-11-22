@@ -1,0 +1,99 @@
+
+
+@utility ibtn-xs {
+  --icon-button-height: 2rem;
+  --icon-button-narrow-padding: 0.25rem;
+  --icon-button-wide-padding: 0.75rem;
+  --icon-button-padding-inline: 0.375rem;
+  --icon-button-font: var(--font-shorthand-label-sm);
+  --icon-button-letter-spacing: var(--tracking-label-sm);
+  --icon-button-selected-border-start-start-radius: var(--radius-sm);
+  --icon-button-selected-border-start-end-radius: var(--radius-sm);
+  --icon-button-selected-border-end-start-radius: var(--radius-sm);
+  --icon-button-selected-border-end-end-radius: var(--radius-sm);
+  --icon-button-active-border-start-start-radius: var(--radius-xs);
+  --icon-button-active-border-start-end-radius: var(--radius-xs);
+  --icon-button-active-border-end-start-radius: var(--radius-xs);
+  --icon-button-active-border-end-end-radius: var(--radius-xs);
+  --icon-button-icon-size: 1.25;
+}
+
+@utility ibtn-sm {
+  --icon-button-height: 2.5rem;
+  --icon-button-narrow-padding: 0.375rem;
+  --icon-button-wide-padding: 1rem;
+  --icon-button-padding-inline: 0.625rem;
+  --icon-button-font: var(--font-shorthand-label-md);
+  --icon-button-letter-spacing: var(--tracking-label-md);
+  --icon-button-selected-border-start-start-radius: var(--radius-md);
+  --icon-button-selected-border-start-end-radius: var(--radius-md);
+  --icon-button-selected-border-end-start-radius: var(--radius-md);
+  --icon-button-selected-border-end-end-radius: var(--radius-md);
+  --icon-button-active-border-start-start-radius: var(--radius-sm);
+  --icon-button-active-border-start-end-radius: var(--radius-sm);
+  --icon-button-active-border-end-start-radius: var(--radius-sm);
+  --icon-button-active-border-end-end-radius: var(--radius-sm);
+  --icon-button-icon-size: 1.25;
+}
+
+@utility ibtn-md {
+  --icon-button-height: 3.5rem;
+  --icon-button-narrow-padding: 0.75rem;
+  --icon-button-wide-padding: 2rem;
+  --icon-button-padding-inline: 1rem;
+  --icon-button-font: var(--font-shorthand-label-lg);
+  --icon-button-letter-spacing: var(--tracking-label-lg);
+  --icon-button-selected-border-start-start-radius: var(--radius-lg);
+  --icon-button-selected-border-start-end-radius: var(--radius-lg);
+  --icon-button-selected-border-end-start-radius: var(--radius-lg);
+  --icon-button-selected-border-end-end-radius: var(--radius-lg);
+  --icon-button-active-border-start-start-radius: var(--radius-md);
+  --icon-button-active-border-start-end-radius: var(--radius-md);
+  --icon-button-active-border-end-start-radius: var(--radius-md);
+  --icon-button-active-border-end-end-radius: var(--radius-md);
+  --icon-button-icon-size: 1.5;
+}
+
+@utility ibtn-lg {
+  --icon-button-height: 6rem;
+  --icon-button-narrow-padding: 1rem;
+  --icon-button-wide-padding: 3rem;
+  --icon-button-font: var(--font-shorthand-headline-sm);
+  --icon-button-letter-spacing: var(--tracking-headline-sm);
+  --icon-button-selected-border-start-start-radius: var(--radius-xl);
+  --icon-button-selected-border-start-end-radius: var(--radius-xl);
+  --icon-button-selected-border-end-start-radius: var(--radius-xl);
+  --icon-button-selected-border-end-end-radius: var(--radius-xl);
+  --icon-button-active-border-start-start-radius: var(--radius-lg);
+  --icon-button-active-border-start-end-radius: var(--radius-lg);
+  --icon-button-active-border-end-start-radius: var(--radius-lg);
+  --icon-button-active-border-end-end-radius: var(--radius-lg);
+  --icon-button-icon-size: 2;
+  --icon-button-padding-inline: 2rem;
+}
+
+@utility ibtn-xl {
+  --icon-button-height: 8.5rem;
+  --icon-button-narrow-padding: 2rem;
+  --icon-button-wide-padding: 4.5rem;
+  --icon-button-font: var(--font-shorthand-headline-md);
+  --icon-button-letter-spacing: var(--tracking-headline-md);
+  --icon-button-selected-border-start-start-radius: var(--radius-xl);
+  --icon-button-selected-border-start-end-radius: var(--radius-xl);
+  --icon-button-selected-border-end-start-radius: var(--radius-xl);
+  --icon-button-selected-border-end-end-radius: var(--radius-xl);
+  --icon-button-active-border-start-start-radius: var(--radius-lg);
+  --icon-button-active-border-start-end-radius: var(--radius-lg);
+  --icon-button-active-border-end-start-radius: var(--radius-lg);
+  --icon-button-active-border-end-end-radius: var(--radius-lg);
+  --icon-button-icon-size: 2.5;
+  --icon-button-padding-inline: 3rem;
+}
+
+@utility ibtn-narrow {
+  --icon-button-padding-inline: var(--icon-button-narrow-padding);
+}
+
+@utility ibtn-wide {
+  --icon-button-padding-inline: var(--icon-button-wide-padding);
+}

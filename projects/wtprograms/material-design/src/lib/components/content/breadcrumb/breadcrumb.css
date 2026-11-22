@@ -1,0 +1,59 @@
+@layer components {
+  md-breadcrumb {
+    --icon-size: 1.5;
+    --icon-padding: 1rem;
+    --icon-color: var(--color-on-surface-variant);
+    --divider: attr(divider);
+
+    :is(a, span) {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    :is(a, span):not(:last-child)::after {
+      content: var(--divider);
+      padding-inline: var(--icon-padding);
+      cursor: default;
+      color: var(--color-on-surface-variant);
+
+      --_icon-weight: var(--font-weight-rg);
+      --_size-rem: calc(var(--icon-size) * 1rem);
+      --_size-px: calc(var(--icon-size, 24) / 16);
+
+      position: relative;
+      font-size: var(--_size-rem, inherit);
+      width: var(--_size-rem, auto);
+      max-width: var(--_size-rem);
+      height: var(--_size-rem, auto);
+      max-height: var(--_size-rem);
+      color: var(--icon-color);
+      display: inline-flex;
+      font-style: normal;
+      place-items: center;
+      place-content: center;
+      vertical-align: middle;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      user-select: none;
+      white-space: nowrap;
+      word-wrap: normal;
+      flex-shrink: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--font-icon);
+      font-weight: var(--icon-weight);
+      font-variation-settings:
+        'FILL' var(--icon-filled),
+        'wght' var(--icon-weight),
+        'GRAD' 0,
+        'opsz' clamp(20, var(--_size-px), 48);
+      transition: all var(--duration-exp-default-effects) var(--ease-exp-default-spatial);
+    }
+  }
+
+  html[dir='rtl'] md-breadcrumb:not(.no-flip) :is(a, span)::after {
+    scale: -1 1;
+  }
+}

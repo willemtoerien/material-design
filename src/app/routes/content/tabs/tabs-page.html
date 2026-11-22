@@ -1,0 +1,26 @@
+<app-properties-content>
+  <app-toggle #secondary>Secondary</app-toggle>
+  <app-toggle #icons [value]="true">Icons</app-toggle>
+  <app-toggle #badges>Badges</app-toggle>
+  <app-toggle #disabled>Disable last</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-tabs [secondary]="secondary.value()">
+      @for (tab of tabs; track tab.label; let i = $index) {
+        <button
+          mdTabItem
+          [selected]="index() === i"
+          [disabled]="disabled.value() && i === tabs.length - 1"
+          (click)="index.set(i)"
+        >
+          @if (icons.value()) {
+            <md-icon [mdBadge]="badges.value() ? tab.badge : false">{{ tab.icon }}</md-icon>
+          }
+          {{ tab.label }}
+        </button>
+      }
+    </md-tabs>
+
+    <span>Selected: {{ tabs[index()].label }}</span>
+  </div>
+</app-properties-content>

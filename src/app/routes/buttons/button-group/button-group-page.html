@@ -1,0 +1,29 @@
+<app-properties-content>
+  <app-toggle #connected>Connected</app-toggle>
+  <app-select #size [values]="['btn-gr-xs', 'btn-gr-sm', 'btn-gr-md', 'btn-gr-lg', 'btn-gr-xl']"
+    >Size</app-select
+  >
+  <md-button-group [class.connected]="connected.value()" [class]="size.value()">
+    <button mdButton (click)="group1.set(0)" [selected]="group1() === 0">One</button>
+    <button mdButton (click)="group1.set(1)" [selected]="group1() === 1">Two</button>
+    <button mdButton (click)="group1.set(2)" [selected]="group1() === 2">Three</button>
+  </md-button-group>
+  <md-button-group [class.connected]="connected.value()" [class]="size.value()">
+    <button mdIconButton class="filled" (click)="group2.set(0)" [selected]="group2() === 0">
+      Home
+    </button>
+    <button mdIconButton class="filled" (click)="group2.set(1)" [selected]="group2() === 1">
+      Notifications
+    </button>
+    <button mdIconButton class="filled" (click)="group2.set(2)" [selected]="group2() === 2">
+      Settings
+    </button>
+  </md-button-group>
+  <md-button-group [class.connected]="connected.value()" [class]="size.value()">
+    <button mdButton (click)="group3.set(0)" [selected]="group3() === 0">One</button>
+    <button mdIconButton class="filled" (click)="group3.set(1)" [selected]="group3() === 1">
+      Notifications
+    </button>
+    <button mdButton (click)="group3.set(2)" [selected]="group3() === 2">Three</button>
+  </md-button-group>
+</app-properties-content>

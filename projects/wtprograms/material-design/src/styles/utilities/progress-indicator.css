@@ -1,0 +1,19 @@
+@utility pi-xs {
+  --progress-indicator-circular-size: 2rem;
+}
+
+@utility pi-sm {
+  --progress-indicator-circular-size: 2.5rem;
+}
+
+@utility pi-md {
+  --progress-indicator-circular-size: 3.5rem;
+}
+
+@utility pi-lg {
+  --progress-indicator-circular-size: 6rem;
+}
+
+@utility pi-xl {
+  --progress-indicator-circular-size: 8.5rem;
+}

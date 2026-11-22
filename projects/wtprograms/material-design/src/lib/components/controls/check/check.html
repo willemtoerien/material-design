@@ -1,0 +1,45 @@
+<ng-template #checkedIconTemplate>
+  <ng-content select="[mdCheckCheckedIcon]" />
+</ng-template>
+<ng-template #uncheckedIconTemplate>
+  <ng-content select="[mdCheckUncheckedIcon]" />
+</ng-template>
+<ng-template #indeterminateIconTemplate>
+  <ng-content select="[mdCheckIndeterminateIcon]" />
+</ng-template>
+<div class="md-check--track">
+  <div class="md-check--container">
+    <div class="md-check--handle">
+      @if (_shouldShowIcon()) {
+        @if (_shouldUseCustomIcon()) {
+          @if (_customIconTemplate() === 'checked') {
+            <ng-container *ngTemplateOutlet="checkedIconTemplate" />
+          } @else if (_customIconTemplate() === 'indeterminate') {
+            <ng-container *ngTemplateOutlet="indeterminateIconTemplate" />
+          } @else {
+            <ng-container *ngTemplateOutlet="uncheckedIconTemplate" />
+          }
+        } @else {
+          <md-icon icon>{{ _iconName() }}</md-icon>
+        }
+      } @else {
+        <ng-container *ngTemplateOutlet="checkedIconTemplate" />
+        <ng-container *ngTemplateOutlet="indeterminateIconTemplate" />
+        <ng-container *ngTemplateOutlet="uncheckedIconTemplate" />
+      }
+    </div>
+    <md-tint [for]="input" />
+    <md-focus-ring [for]="input" />
+    <md-ripple [for]="input" />
+  </div>
+</div>
+<ng-content />
+<input
+  #input
+  [type]="type()"
+  [value]="_computedInputValue()"
+  [checked]="checked()"
+  [indeterminate]="indeterminate()"
+  [disabled]="disabled()"
+  (input)="onInput($event)"
+/>

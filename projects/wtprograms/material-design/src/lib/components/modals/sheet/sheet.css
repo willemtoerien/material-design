@@ -1,0 +1,250 @@
+@layer components {
+  [mdSheet] {
+    --sheet-scrim-color: var(--color-scrim);
+    --sheet-background-color: var(--color-surface-container);
+    --sheet-container-padding: 1.5rem;
+    --sheet-container-transform-origin-start: left;
+    --sheet-container-transform-origin-end: right;
+    --sheet-container-transform-origin: var(--sheet-container-transform-origin-start);
+    --sheet-container-transform: scaleX(0);
+    --sheet-container-transform-open: scaleX(100%);
+
+    background-color: transparent;
+    display: none;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    z-index: 1000;
+    align-items: var(--sheet-dialog-align-items);
+    justify-content: var(--sheet-dialog-justify-content);
+    transform-origin: var(--sheet-container-transform-origin);
+
+    /* Closed state */
+    display: none;
+    opacity: 0;
+
+    /* Transitions for both open and close */
+    transition:
+      opacity var(--duration-exp-default-effects) var(--ease-std-default-effects),
+      display var(--duration-exp-default-effects) allow-discrete;
+
+    &[open] {
+      display: inline-flex;
+      opacity: 1;
+
+      .md-sheet--container {
+        transform: var(--sheet-container-transform-open);
+      }
+
+      @starting-style {
+        opacity: 0;
+
+        .md-sheet--container {
+          transform: var(--sheet-container-transform);
+        }
+      }
+    }
+
+    &[open][closing] {
+      opacity: 0;
+
+      .md-sheet--container {
+        transform: var(--sheet-container-transform);
+      }
+    }
+
+    &::backdrop {
+      display: none;
+    }
+
+    .md-sheet--scrim {
+      background-color: var(--color-scrim);
+      position: absolute;
+      inset: 0;
+      opacity: 0.32;
+    }
+
+    .md-sheet--container {
+      position: absolute;
+      padding: var(--sheet-container-padding);
+      background-color: var(--sheet-background-color);
+      display: inline-flex;
+      flex-direction: column;
+      z-index: 1010;
+      box-shadow: var(--shadow-3);
+      overflow: hidden;
+      gap: 1.5rem;
+      inset-block: var(--sheet-container-inset-block);
+      inset-inline: var(--sheet-container-inset-inline);
+      margin-block: var(--sheet-container-margin-block);
+      margin-inline: var(--sheet-container-margin-inline);
+      border-start-start-radius: var(--sheet-container-border-start-start-radius);
+      border-start-end-radius: var(--sheet-container-border-start-end-radius);
+      border-end-start-radius: var(--sheet-container-border-end-start-radius);
+      border-end-end-radius: var(--sheet-container-border-end-end-radius);
+      transform-origin: var(--sheet-container-transform-origin);
+      max-height: var(--sheet-container-max-height);
+      max-width: var(--sheet-container-max-width);
+
+      transform: var(--sheet-container-transform);
+      transition: transform var(--duration-exp-default-spatial) var(--ease-std-default-spatial);
+    }
+
+    md-sheet-headline {
+      flex-grow: 1;
+      font: var(--font-shorthand-headline-sm);
+      letter-spacing: var(--tracking-headline-sm);
+    }
+
+    [mdSheetIcon] {
+      &:is(img, svg) {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      &:is(md-icon) {
+        --icon-size: 2;
+        color: var(--color-secondary);
+      }
+    }
+
+    md-sheet-supporting-text {
+      color: var(--color-on-surface-variant);
+      font: var(--font-shorthand-body-sm);
+      letter-spacing: var(--tracking-body-sm);
+    }
+
+    md-sheet-body, md-navigation {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    md-navigation {
+      margin-bottom: 1rem;
+    }
+
+    .md-sheet--header {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .md-sheet--headline-container {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 1rem;
+      align-items: center;
+
+      &:has([mdSheetIcon]) {
+        flex-direction: column;
+      }
+    }
+
+    md-sheet-actions {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 0.25rem;
+      justify-content: flex-end;
+      margin-top: auto;
+    }
+
+    &:is([dock='top'], [dock='bottom']):is([state='opening'], [state='closing']) {
+      md-sheet-body {
+        overflow: hidden;
+      }
+    }
+
+    &[dock='top'] {
+      --sheet-container-transform-origin: top;
+      --sheet-container-transform: scaleY(0%);
+      --sheet-container-transform-open: scaleY(100%);
+      --sheet-dialog-align-items: flex-start;
+      --sheet-dialog-justify-content: center;
+      --sheet-container-inset-block: 0 auto;
+      --sheet-container-inset-inline: auto;
+      --sheet-container-margin-inline: 1.5rem;
+      --sheet-container-margin-block: 0 auto;
+      --sheet-container-border-start-start-radius: 0;
+      --sheet-container-border-start-end-radius: 0;
+      --sheet-container-border-end-start-radius: var(--radius-xl);
+      --sheet-container-border-end-end-radius: var(--radius-xl);
+      --sheet-container-max-width: 40rem;
+    }
+
+    &[dock='end'] {
+      --sheet-container-transform-origin: var(--sheet-container-transform-origin-end);
+      --sheet-container-transform: scaleX(0%);
+      --sheet-container-transform-open: scaleX(100%);
+      --sheet-dialog-align-items: initial;
+      --sheet-dialog-justify-content: flex-start;
+      --sheet-container-inset-block: 0;
+      --sheet-container-inset-inline: auto 0;
+      --sheet-container-margin-inline: 3rem auto;
+      --sheet-container-margin-block: 0;
+      --sheet-container-border-start-start-radius: var(--radius-xl);
+      --sheet-container-border-start-end-radius: 0;
+      --sheet-container-border-end-start-radius: var(--radius-xl);
+      --sheet-container-border-end-end-radius: 0;
+      --sheet-container-max-width: min(22.5rem, 100%);
+
+      md-sheet-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    &[dock='bottom'] {
+      --sheet-container-transform-origin: bottom;
+      --sheet-container-transform: scaleY(0%);
+      --sheet-container-transform-open: scaleY(100%);
+      --sheet-dialog-align-items: flex-end;
+      --sheet-dialog-justify-content: center;
+      --sheet-container-inset-block: auto 0;
+      --sheet-container-inset-inline: auto;
+      --sheet-container-margin-inline: 3rem;
+      --sheet-container-margin-block: auto 0;
+      --sheet-container-border-start-start-radius: var(--radius-xl);
+      --sheet-container-border-start-end-radius: var(--radius-xl);
+      --sheet-container-border-end-start-radius: 0;
+      --sheet-container-border-end-end-radius: 0;
+      --sheet-container-max-width: 40rem;
+    }
+
+    &[dock='start'] {
+      --sheet-container-transform-origin: var(--sheet-container-transform-origin-start);
+      --sheet-container-transform: scaleX(0%);
+      --sheet-container-transform-open: scaleX(100%);
+      --sheet-dialog-align-items: initial;
+      --sheet-dialog-justify-content: flex-start;
+      --sheet-container-inset-block: 0;
+      --sheet-container-inset-inline: 0 auto;
+      --sheet-container-margin-inline: auto 3rem;
+      --sheet-container-margin-block: 0;
+      --sheet-container-border-start-start-radius: 0;
+      --sheet-container-border-start-end-radius: var(--radius-xl);
+      --sheet-container-border-end-start-radius: 0;
+      --sheet-container-border-end-end-radius: var(--radius-xl);
+      --sheet-container-max-width: min(22.5rem, 100%);
+    }
+
+    &:has(md-navigation) {
+      --sheet-container-padding: 0;
+      md-navigation {
+        width: 320px;
+      }
+    }
+  }
+
+  html[dir='rtl'] [mdSheet] {
+    --sheet-container-transform-origin-start: right;
+    --sheet-container-transform-origin-end: left;
+  }
+}

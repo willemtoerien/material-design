@@ -1,0 +1,9 @@
+@layer components {
+  md-month-year-picker {
+    &[open] {
+      [mdButton] md-icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}

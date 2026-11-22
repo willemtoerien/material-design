@@ -1,0 +1,46 @@
+@layer components {
+  md-dropdown {
+    display: inline-flex;
+    flex-direction: column;
+
+    md-popover {
+      max-height: 20rem;
+
+      border-start-start-radius: var(--radius-xs);
+      border-start-end-radius: var(--radius-xs);
+      border-end-start-radius: var(--radius-md);
+      border-end-end-radius: var(--radius-md);
+      background-color: var(--color-surface-container);
+      color: var(--color-on-surface-variant);
+      overflow-y: auto;
+      box-shadow: var(--shadow-2);
+    }
+
+    md-field {
+      min-width: 4rem;
+
+      .md-field--body {
+        cursor: pointer;
+      }
+
+      [mdFieldControl] {
+        text-align: start;
+        outline: 0;
+        cursor: inherit;
+      }
+    }
+
+    md-list-container {
+      background: transparent;
+
+      :first-child {
+        border-start-start-radius: var(--radius-xs) !important;
+        border-start-end-radius: var(--radius-xs) !important;
+      }
+    }
+
+    &:has(md-popover:popover-open) md-field md-icon[mdFieldTrailing] {
+      transform: rotate(180deg);
+    }
+  }
+}

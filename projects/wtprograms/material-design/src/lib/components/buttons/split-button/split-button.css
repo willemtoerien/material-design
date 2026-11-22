@@ -1,0 +1,93 @@
+@layer components {
+  md-split-button {
+    display: contents;
+  }
+}
+
+@layer utilities {
+  md-split-button {
+    /* Split shape: outer corners stay round, inner corners are small. */
+    [mdButton]:not(:active) {
+      --button-border-start-end-radius: var(--button-group-button-border-radius);
+      --button-border-end-end-radius: var(--button-group-button-border-radius);
+    }
+
+    /* Hovering a segment slightly grows its inner corners. */
+    [mdButton]:hover:not(:active) {
+      --button-border-start-end-radius: calc(var(--button-group-button-border-radius) * 2);
+      --button-border-end-end-radius: calc(var(--button-group-button-border-radius) * 2);
+    }
+
+    [mdIconButton] {
+      --icon-button-box-shadow-default: var(--shadow-0);
+      --icon-button-box-shadow-hover: var(--shadow-1);
+      --icon-button-box-shadow-active: var(--shadow-0);
+      --icon-button-box-shadow: var(--icon-button-box-shadow-default);
+
+      box-shadow: var(--icon-button-box-shadow);
+
+      &:not([selected='true'], :active) {
+        --icon-button-border-start-start-radius: var(--button-group-button-border-radius);
+        --icon-button-border-end-start-radius: var(--button-group-button-border-radius);
+      }
+
+      /* Hovering a segment slightly grows its inner corners. */
+      &:hover:not([selected='true'], :active) {
+        --icon-button-border-start-start-radius: calc(
+          var(--button-group-button-border-radius) * 2
+        );
+        --icon-button-border-end-start-radius: calc(var(--button-group-button-border-radius) * 2);
+      }
+
+      &[selected='true']:not(:active) {
+        --icon-button-border-start-start-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-start-end-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-end-start-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-end-end-radius: calc(var(--icon-button-height) / 2);
+      }
+
+      &.elevated {
+        --icon-button-background-color: var(--color-surface-container-low);
+        --icon-button-color: var(--color-primary);
+        --icon-button-unselected-background-color: var(--color-surface-container-low);
+        --icon-button-selected-background-color: var(--color-primary);
+        --icon-button-unselected-color: var(--color-primary);
+        --icon-button-selected-color: var(--color-on-primary);
+        --icon-button-disabled-background-color: var(--color-disabled-background);
+        --icon-button-box-shadow-default: var(--shadow-1);
+        --icon-button-box-shadow-hover: var(--shadow-2);
+        --icon-button-box-shadow-active: var(--shadow-1);
+      }
+
+      &.text {
+        --icon-button-background-color: transparent;
+        --icon-button-color: var(--color-primary);
+        --icon-button-selected-background-color: transparent;
+        --icon-button-selected-color: var(--color-primary);
+        --icon-button-disabled-background-color: transparent;
+      }
+
+      &.outlined,
+      &.text,
+      &.standard {
+        --icon-button-box-shadow-hover: var(--shadow-0);
+      }
+
+      &:hover {
+        --icon-button-box-shadow: var(--icon-button-box-shadow-hover);
+      }
+
+      &:active {
+        --icon-button-box-shadow: var(--icon-button-box-shadow-active);
+      }
+
+      .md-icon-button--content {
+        transition: rotate var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+      }
+
+      &[selected='true'] .md-icon-button--content {
+        rotate: 180deg;
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+@layer components {
+  md-button-group {
+    --button-group-gap: 0.75rem;
+    --button-group-button-border-radius: var(--radius-sm);
+
+    display: inline-flex;
+    flex-direction: row;
+    gap: var(--button-group-gap);
+    transition: gap var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+  }
+}
+
+@layer utilities {
+  md-button-group {
+    &:not(.connected, .no-effect) {
+      [mdButton] {
+        --button-group-effect-size: calc(var(--button-padding-inline) * 0.25);
+        --button-group-active-size: calc(
+          var(--button-padding-inline) + var(--button-group-effect-size)
+        );
+        --button-group-active-sibling-size: calc(
+          var(--button-padding-inline) - var(--button-group-effect-size)
+        );
+      }
+
+      [mdIconButton] {
+        --button-group-effect-size: calc(var(--icon-button-padding-inline) * 0.3);
+        --button-group-active-size: calc(
+          var(--icon-button-padding-inline) + var(--button-group-effect-size)
+        );
+        --button-group-active-sibling-size: calc(
+          var(--icon-button-padding-inline) - var(--button-group-effect-size)
+        );
+      }
+
+      &:has(:active) {
+        :is([mdButton], [mdIconButton]):first-child:active {
+          padding-inline-end: var(--button-group-active-size);
+        }
+
+        :is([mdButton], [mdIconButton]):last-child:active {
+          padding-inline-start: var(--button-group-active-size);
+        }
+
+        :is([mdButton], [mdIconButton]):not(:last-child, :first-child):active {
+          padding-inline: var(--button-group-active-size);
+        }
+
+        :is([mdButton], [mdIconButton]):first-child:active + :is([mdButton], [mdIconButton]) {
+          padding-inline-start: var(--button-group-active-sibling-size);
+        }
+
+        :is([mdButton], [mdIconButton]):has(+ :is([mdButton], [mdIconButton]):last-child:active) {
+          padding-inline-end: var(--button-group-active-sibling-size);
+        }
+
+        :is([mdButton], [mdIconButton]):active + :is([mdButton], [mdIconButton]) {
+          padding-inline-start: var(--button-group-active-sibling-size);
+        }
+
+        :is([mdButton], [mdIconButton]):has(+ :is([mdButton], [mdIconButton]):active) {
+          padding-inline-end: var(--button-group-active-sibling-size);
+        }
+      }
+    }
+
+    &.connected {
+      --button-group-gap: 0.125rem;
+      [mdButton][selected='true']:not(:active) {
+        --button-border-start-start-radius: calc(var(--button-height) / 2);
+        --button-border-start-end-radius: calc(var(--button-height) / 2);
+        --button-border-end-start-radius: calc(var(--button-height) / 2);
+        --button-border-end-end-radius: calc(var(--button-height) / 2);
+      }
+
+      [mdIconButton][selected='true']:not(:active) {
+        --icon-button-border-start-start-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-start-end-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-end-start-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-end-end-radius: calc(var(--icon-button-height) / 2);
+      }
+
+      :is([mdButton]):first-child:is([selected='false']):not(:active) {
+        --button-border-end-end-radius: var(--button-group-button-border-radius);
+        --button-border-start-end-radius: var(--button-group-button-border-radius);
+        --button-border-start-start-radius: calc(var(--button-height) / 2);
+        --button-border-end-start-radius: calc(var(--button-height) / 2);
+      }
+
+      :is([mdButton]):last-child:is([selected='false']):not(:active) {
+        --button-border-start-start-radius: var(--button-group-button-border-radius);
+        --button-border-end-start-radius: var(--button-group-button-border-radius);
+        --button-border-end-end-radius: calc(var(--button-height) / 2);
+        --button-border-start-end-radius: calc(var(--button-height) / 2);
+      }
+
+      :is([mdButton]):is([selected='false']):not(:active, :first-child, :last-child) {
+        --button-border-start-start-radius: var(--button-group-button-border-radius);
+        --button-border-end-start-radius: var(--button-group-button-border-radius);
+        --button-border-end-end-radius: var(--button-group-button-border-radius);
+        --button-border-start-end-radius: var(--button-group-button-border-radius);
+      }
+
+      :is([mdIconButton]):first-child:is([selected='false']):not(:active) {
+        --icon-button-border-end-end-radius: var(--button-group-button-border-radius);
+        --icon-button-border-start-end-radius: var(--button-group-button-border-radius);
+        --icon-button-border-start-start-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-end-start-radius: calc(var(--icon-button-height) / 2);
+      }
+
+      :is([mdIconButton]):last-child:is([selected='false']):not(:active) {
+        --icon-button-border-start-start-radius: var(--button-group-button-border-radius);
+        --icon-button-border-end-start-radius: var(--button-group-button-border-radius);
+        --icon-button-border-end-end-radius: calc(var(--icon-button-height) / 2);
+        --icon-button-border-start-end-radius: calc(var(--icon-button-height) / 2);
+      }
+
+      :is([mdIconButton]):is([selected='false']):not(:active, :first-child, :last-child) {
+        --icon-button-border-start-start-radius: var(--button-group-button-border-radius);
+        --icon-button-border-end-start-radius: var(--button-group-button-border-radius);
+        --icon-button-border-end-end-radius: var(--button-group-button-border-radius);
+        --icon-button-border-start-end-radius: var(--button-group-button-border-radius);
+      }
+    }
+  }
+}

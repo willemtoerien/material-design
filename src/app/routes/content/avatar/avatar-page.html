@@ -1,0 +1,18 @@
+<app-properties-content>
+  <app-select #size [values]="['av-xs', 'av-sm', 'av-md', 'av-lg', 'av-xl']">Size</app-select>
+  <app-select #selected [values]="[undefined, true, false]">Selected</app-select>
+  <app-toggle #loading>Loading</app-toggle>
+  <app-toggle #image>Image</app-toggle>
+
+  <md-avatar
+    [src]="image.value() ? 'https://i.pravatar.cc/150' : undefined"
+    [class]="size.value()"
+    [class.av-loading]="loading.value()"
+    [selected]="selected.value()">WT</md-avatar>
+
+  <button mdAvatar
+    [src]="image.value() ? 'https://i.pravatar.cc/150' : undefined"
+    [class]="size.value()"
+    [class.av-loading]="loading.value()"
+    [selected]="selected.value()">WT</button>
+</app-properties-content>

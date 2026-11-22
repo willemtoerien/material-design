@@ -1,0 +1,105 @@
+@layer components {
+  md-calendar {
+    isolation: isolate;
+    color: var(--color-on-surface-variant);
+    flex-grow: 1;
+
+    &[disabled] {
+      color: var(--color-disabled-text);
+    }
+
+    .md-calendar--days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      flex-grow: 1;
+    }
+
+    [mdIconButton] {
+      /* M3 day cells: uniform 40dp circles. */
+      --icon-button-height: 2.5rem;
+      --icon-button-padding-inline: 0;
+      --icon-button-selected-border-start-start-radius: var(--radius-full);
+      --icon-button-selected-border-start-end-radius: var(--radius-full);
+      --icon-button-selected-border-end-start-radius: var(--radius-full);
+      --icon-button-selected-border-end-end-radius: var(--radius-full);
+      --icon-button-active-border-start-start-radius: var(--radius-full);
+      --icon-button-active-border-start-end-radius: var(--radius-full);
+      --icon-button-active-border-end-start-radius: var(--radius-full);
+      --icon-button-active-border-end-end-radius: var(--radius-full);
+      width: var(--icon-button-height);
+
+      /* Day numbers are plain text, not icon ligatures. */
+      .md-icon-button--content {
+        font: var(--font-shorthand-body-lg);
+        letter-spacing: var(--tracking-body-lg);
+        font-variation-settings: normal;
+        width: auto;
+        max-width: none;
+      }
+
+      &:not([disabled]).md-calendar--not-current {
+        opacity: 0.5;
+      }
+
+      &.md-calendar--today {
+        outline: 0.0625rem solid var(--color-outline);
+      }
+
+      &[disabled].md-calendar--today {
+        outline: 0.0625rem solid var(--color-disabled-outline);
+      }
+
+      &.md-calendar--not-in-range {
+        pointer-events: none;
+        visibility: hidden;
+      }
+    }
+
+    .md-calendar--day-container {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 2.5rem;
+      position: relative;
+      margin-block: 0.25rem;
+
+      &.md-calendar--range-selected::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: var(--color-primary-container);
+        height: 2rem;
+        margin-block: auto;
+      }
+
+      &.md-calendar--range-start::before {
+        inset-inline-start: calc(50% - 1rem);
+        border-start-start-radius: var(--radius-sm);
+        border-end-start-radius: var(--radius-sm);
+      }
+
+      &.md-calendar--range-end::before {
+        inset-inline-end: calc(50% - 1rem);
+        border-start-end-radius: var(--radius-sm);
+        border-end-end-radius: var(--radius-sm);
+      }
+    }
+
+    &[disabled] .md-calendar--day-container.md-calendar--range-selected::before {
+      background-color: var(--color-disabled-background);
+    }
+
+    .md-calendar--day-name {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font: var(--font-shorthand-label-lg);
+      letter-spacing: var(--tracking-label-lg);
+      height: 2.5rem;
+      width: 2.5rem;
+      align-self: center;
+    }
+  }
+}

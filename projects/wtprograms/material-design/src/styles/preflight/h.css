@@ -1,0 +1,26 @@
+@layer base {
+  h1 {
+    font: var(--font-shorthand-display-lg);
+    letter-spacing: var(--tracking-display-lg);
+  }
+  h2 {
+    font: var(--font-shorthand-display-md);
+    letter-spacing: var(--tracking-display-md);
+  }
+  h3 {
+    font: var(--font-shorthand-display-sm);
+    letter-spacing: var(--tracking-display-sm);
+  }
+  h4 {
+    font: var(--font-shorthand-headline-lg);
+    letter-spacing: var(--tracking-headline-lg);
+  }
+  h5 {
+    font: var(--font-shorthand-headline-md);
+    letter-spacing: var(--tracking-headline-md);
+  }
+  h6 {
+    font: var(--font-shorthand-headline-md);
+    letter-spacing: var(--tracking-headline-md);
+  }
+}

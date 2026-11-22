@@ -1,0 +1,45 @@
+<app-properties-content>
+  <app-select #trigger [values]="['click', 'contextmenu', 'manual']">Trigger</app-select>
+
+  <div class="inline-flex items-start gap-4 p-10">
+    <span class="inline-flex self-start">
+      <button mdButton>Menu</button>
+      <md-menu #menu [trigger]="trigger.value() ?? 'click'">
+        <md-list-container>
+          <button mdListItem>
+            <md-icon mdListItemLeading>inbox</md-icon>
+            Inbox
+          </button>
+          <button mdListItem>
+            <md-icon mdListItemLeading>send</md-icon>
+            Sent
+          </button>
+          <button mdListItem>
+            <md-icon mdListItemLeading>drafts</md-icon>
+            Drafts
+          </button>
+        </md-list-container>
+        <md-list-container>
+          <button mdListItem>
+            <md-icon mdListItemLeading>star</md-icon>
+            Starred
+          </button>
+          <button mdListItem #more>
+            <md-icon mdListItemLeading>more_horiz</md-icon>
+            More actions
+            <md-icon mdListItemTrailing>chevron_right</md-icon>
+          </button>
+          <md-menu [for]="more.hostElement">
+            <md-list-container>
+              <button mdListItem>Option 1</button>
+              <button mdListItem>Option 2</button>
+            </md-list-container>
+          </md-menu>
+        </md-list-container>
+      </md-menu>
+    </span>
+    @if (trigger.value() === 'manual') {
+      <button mdButton (click)="menu.toggle()">Toggle</button>
+    }
+  </div>
+</app-properties-content>

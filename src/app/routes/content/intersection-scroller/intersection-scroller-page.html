@@ -1,0 +1,23 @@
+<app-properties-content>
+  <div class="inline-flex flex-col items-stretch gap-4 p-10" style="width: 28rem; max-width: 100%">
+    <md-tabs [secondary]="true">
+      @for (page of pages; track page.label; let i = $index) {
+        <button mdTabItem [selected]="index() === i" (click)="index.set(i)">
+          {{ page.label }}
+        </button>
+      }
+    </md-tabs>
+
+    <md-intersection-scroller #scroller [(intersectingChildIndex)]="index">
+      @for (page of pages; track page.label; let i = $index) {
+        <div class="flex flex-col gap-2 rounded-xl bg-surface-container p-4">
+          <span class="font-medium">{{ page.label }}</span>
+          <span>{{ page.text }}</span>
+          <button class="self-start underline" (click)="index.set(i + 1)">Next page</button>
+        </div>
+      }
+    </md-intersection-scroller>
+
+    <span>Index: {{ index() }}</span>
+  </div>
+</app-properties-content>

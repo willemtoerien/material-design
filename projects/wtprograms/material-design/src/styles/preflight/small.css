@@ -1,0 +1,6 @@
+@layer base {
+  small {
+    font: var(--font-shorthand-body-sm);
+    letter-spacing: var(--tracking-body-sm);
+  }
+}

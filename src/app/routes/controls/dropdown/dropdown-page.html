@@ -1,0 +1,23 @@
+<app-properties-content>
+  <app-select #variant [values]="['filled', 'outlined']">Variant</app-select>
+  <app-toggle #supportingText>Supporting text</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-dropdown
+      class="w-80"
+      label="Fruit"
+      [variant]="variant.value() ?? 'filled'"
+      [supportingText]="supportingText.value() ? 'Pick your favourite' : undefined"
+      [(value)]="value"
+      [disabled]="disabled.value()"
+    >
+      <button mdListItem mdValue="Apple">Apple</button>
+      <button mdListItem mdValue="Banana">Banana</button>
+      <button mdListItem mdValue="Cherry">Cherry</button>
+      <button mdListItem mdValue="Dragonfruit">Dragonfruit</button>
+    </md-dropdown>
+
+    <span>Value: {{ value() }}</span>
+  </div>
+</app-properties-content>

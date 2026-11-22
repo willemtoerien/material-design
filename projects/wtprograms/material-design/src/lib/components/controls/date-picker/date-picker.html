@@ -1,0 +1,147 @@
+<ng-template #calendarTemplate>
+  <div class="md-date-picker--header">
+    <md-month-year-picker
+      #monthPicker
+      [(value)]="calendar.currentMonth"
+      [max]="11"
+      (opened)="monthYearPickerOpened(monthsDropdown, yearPicker)"
+    >
+      {{ months()[calendar.currentMonth()].text }}
+    </md-month-year-picker>
+    <button mdIconButton type="button" class="ibtn-xs" (click)="calendar.goToToday()">today</button>
+    <md-month-year-picker
+      #yearPicker
+      [(value)]="calendar.currentYear"
+      [min]="years()[0]"
+      [max]="years()[years().length - 1]"
+      (opened)="monthYearPickerOpened(yearsDropdown, monthPicker)"
+    >
+      {{ calendar.currentYear() }}
+    </md-month-year-picker>
+  </div>
+  <div class="md-date-picker--body">
+    <md-calendar #calendar [(value)]="selectedValue" [range]="range()" [disabled]="disabled()" />
+    <div
+      #monthsDropdown
+      class="md-date-picker--dropdown months"
+      [attr.open]="monthPicker.open() ? '' : null"
+    >
+      @for (month of months(); track $index) {
+        <button
+          mdButton
+          type="button"
+          class="btn-xs outlined"
+          [selected]="calendar.currentMonth() === month.value"
+          (click)="calendar.currentMonth.set(month.value); monthPicker.open.set(false)"
+        >
+          {{ month.fullText }}
+        </button>
+      }
+    </div>
+    <div
+      #yearsDropdown
+      class="md-date-picker--dropdown"
+      [attr.open]="yearPicker.open() ? '' : null"
+    >
+      @for (year of years(); track $index) {
+        <button
+          mdButton
+          type="button"
+          class="btn-xs outlined"
+          [selected]="calendar.currentYear() === year"
+          (click)="calendar.currentYear.set(year); yearPicker.open.set(false)"
+        >
+          {{ year }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+<ng-template #fieldTemplate>
+  <md-field
+    (bodyClick)="layout() === 'dialog' ? dialog()?.open() : null"
+    [class.populated]="populated()"
+    [variant]="variant()"
+    [error]="invalid()"
+    [label]="label()"
+    [supportingText]="supportingText()"
+    [errors]="errors()"
+    [touched]="touched()"
+    [required]="required()"
+    [showRequired]="showRequired()"
+    [disabled]="disabled()"
+  >
+    <ng-content select="md-field-label" ngProjectAs="md-field-label" />
+    <ng-content select="[mdFieldLeading]" ngProjectAs="[mdFieldLeading]" />
+    <ng-content select="md-field-prefix" ngProjectAs="md-field-prefix" />
+    <ng-content select="md-field-suffix" ngProjectAs="md-field-suffix" />
+    <ng-content select="md-field-supporting-text" ngProjectAs="md-field-supporting-text" />
+    <button #fieldButton mdFieldControl type="button">{{ valueText() }}</button>
+    <md-icon mdFieldTrailing>
+      @if (layout() === 'dropdown') {
+        keyboard_arrow_down
+      } @else {
+        today
+      }
+    </md-icon>
+  </md-field>
+</ng-template>
+<ng-template #buttonsTemplate>
+  <button
+    mdButton
+    type="button"
+    class="text"
+    [class.btn-xs]="layout() !== 'dialog'"
+    (click)="reset()"
+  >
+    {{ translations.general.reset() }}
+  </button>
+  <button
+    mdButton
+    type="button"
+    class="text"
+    [class.btn-xs]="layout() !== 'dialog'"
+    (click)="okay()"
+  >
+    {{ translations.general.ok() }}
+  </button>
+  <button
+    mdButton
+    type="button"
+    class="text"
+    [class.btn-xs]="layout() !== 'dialog'"
+    (click)="cancel()"
+  >
+    {{ translations.general.cancel() }}
+  </button>
+</ng-template>
+
+@switch (layout()) {
+  @case ('calendar') {
+    <ng-container *ngTemplateOutlet="calendarTemplate" />
+    <div class="md-date-picker--actions">
+      <ng-container *ngTemplateOutlet="buttonsTemplate" />
+    </div>
+  }
+  @case ('dropdown') {
+    <ng-container *ngTemplateOutlet="fieldTemplate" />
+    <md-popover [useAnchorWidth]="true">
+      <ng-container *ngTemplateOutlet="calendarTemplate" />
+      <div class="md-date-picker--actions">
+        <ng-container *ngTemplateOutlet="buttonsTemplate" />
+      </div>
+    </md-popover>
+  }
+  @case ('dialog') {
+    <ng-container *ngTemplateOutlet="fieldTemplate" />
+    <dialog mdDialog>
+      <md-dialog-headline>Select date</md-dialog-headline>
+      <md-dialog-body>
+        <ng-container *ngTemplateOutlet="calendarTemplate" />
+      </md-dialog-body>
+      <md-dialog-actions>
+        <ng-container *ngTemplateOutlet="buttonsTemplate" />
+      </md-dialog-actions>
+    </dialog>
+  }
+}

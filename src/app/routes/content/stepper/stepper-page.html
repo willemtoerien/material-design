@@ -1,0 +1,30 @@
+<app-properties-content>
+  <app-toggle #horizontal>Horizontal</app-toggle>
+  <app-toggle #disabled>Disable last</app-toggle>
+
+  <div class="inline-flex flex-col items-stretch gap-6 p-10" style="width: 36rem; max-width: 100%">
+    <md-stepper [horizontal]="horizontal.value()" [(selectedIndex)]="index">
+      <button mdStepperItem #accountStep>Account</button>
+      <button mdStepperItem #addressStep>Delivery address</button>
+      <button mdStepperItem #paymentStep [disabled]="disabled.value()">Payment</button>
+
+      <md-stepper-pane [item]="accountStep">
+        <span>Enter your name and email address to create an account.</span>
+        <button mdButton class="btn-xs self-start" (click)="index.set(1)">Continue</button>
+      </md-stepper-pane>
+      <md-stepper-pane [item]="addressStep">
+        <span>Where should we deliver your order?</span>
+        <div class="flex gap-2">
+          <button mdButton class="btn-xs text" (click)="index.set(0)">Back</button>
+          <button mdButton class="btn-xs" (click)="index.set(2)">Continue</button>
+        </div>
+      </md-stepper-pane>
+      <md-stepper-pane [item]="paymentStep">
+        <span>Choose a payment method to finish your order.</span>
+        <button mdButton class="btn-xs text self-start" (click)="index.set(1)">Back</button>
+      </md-stepper-pane>
+    </md-stepper>
+
+    <span>Selected index: {{ index() }}</span>
+  </div>
+</app-properties-content>

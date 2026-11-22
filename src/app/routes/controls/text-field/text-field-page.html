@@ -1,0 +1,43 @@
+<app-properties-content>
+  <app-select #variant [values]="['filled', 'outlined']">Variant</app-select>
+  <app-select #type [values]="['text', 'textarea', 'number', 'email', 'search']">Type</app-select>
+  <app-toggle #label [value]="true">Label</app-toggle>
+  <app-toggle #supportingText>Supporting text</app-toggle>
+  <app-toggle #placeholder>Placeholder</app-toggle>
+  <app-toggle #counter>Counter</app-toggle>
+  <app-toggle #required>Required</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-text-field
+      class="w-80"
+      [variant]="variant.value() ?? 'filled'"
+      [type]="type.value() ?? 'text'"
+      [label]="label.value() ? 'Label' : undefined"
+      [supportingText]="supportingText.value() ? 'Supporting text' : undefined"
+      [placeholder]="placeholder.value() ? 'Placeholder' : undefined"
+      [counter]="counter.value()"
+      [maxLength]="counter.value() ? 50 : undefined"
+      [required]="required.value()"
+      [showRequired]="required.value()"
+      [(value)]="value"
+      [disabled]="disabled.value()"
+    ></md-text-field>
+
+    <md-text-field
+      class="w-80"
+      [variant]="variant.value() ?? 'filled'"
+      label="Amount"
+      [(value)]="amount"
+      type="number"
+      [disabled]="disabled.value()"
+    >
+      <md-icon mdFieldLeading>payments</md-icon>
+      <md-field-prefix>$</md-field-prefix>
+      <md-field-suffix>.00</md-field-suffix>
+      <md-icon mdFieldTrailing>info</md-icon>
+    </md-text-field>
+
+    <span>Value: {{ value() }} | Amount: {{ amount() }}</span>
+  </div>
+</app-properties-content>

@@ -1,0 +1,33 @@
+<app-properties-content>
+  <app-select #value [values]="['count', 'large count', 'dot', 'text', 'none']">Value</app-select>
+  <app-select #navMode [values]="['bar-vertical', 'drawer-rail']">Navigation mode</app-select>
+
+  <div class="inline-flex items-center gap-8 p-6">
+    <md-icon class="i-3" [mdBadge]="badge(value.value())">notifications</md-icon>
+    <button mdIconButton [mdBadge]="badge(value.value())">notifications</button>
+    <button mdButton [mdBadge]="badge(value.value())">Inbox</button>
+    <button mdChip [mdBadge]="badge(value.value())">Chip</button>
+    <md-badge [mdBadge]="badge(value.value())"></md-badge>
+  </div>
+
+  <md-list class="w-80">
+    <md-list-container>
+      <button mdListItem>
+        <md-icon mdListItemLeading>star</md-icon>
+        Starred
+        <md-badge mdListItemTrailing [mdBadge]="badge(value.value())"></md-badge>
+      </button>
+    </md-list-container>
+  </md-list>
+
+  <md-navigation [class]="navMode.value() ?? 'bar-vertical'">
+    <button mdNavigationItem [selected]="true">
+      <md-icon [mdBadge]="badge(value.value())">home</md-icon>
+      Home
+    </button>
+    <button mdNavigationItem>
+      <md-icon [mdBadge]="badge(value.value())">search</md-icon>
+      Search
+    </button>
+  </md-navigation>
+</app-properties-content>

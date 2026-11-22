@@ -1,0 +1,10 @@
+@import '../projects/wtprograms/material-design/src/styles/imports.css';
+@import 'tailwindcss';
+@import '../projects/wtprograms/material-design/src/styles/index.css';
+
+@source './**/*.{html,ts}';
+@source '../projects/wtprograms/material-design/src/**/*.{html,ts}';
+
+body {
+  height: 100dvh;
+}

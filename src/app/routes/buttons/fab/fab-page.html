@@ -1,0 +1,38 @@
+<app-properties-content>
+  <app-select #size [values]="['fab-sm', 'fab-md', 'fab-lg']">Size</app-select>
+  <app-select #selected [values]="[undefined, true, false]">Selected</app-select>
+  <app-toggle #icon [value]="true">Icon</app-toggle>
+  <app-select #loading [values]="[undefined, 'loading', 'progress']">Loading</app-select>
+  <app-toggle #extended>Extended</app-toggle>
+  <app-toggle #lowered>Lowered</app-toggle>
+
+  <ng-template #content> </ng-template>
+
+  <button
+    mdFab
+    [selected]="selected.value()"
+    [class]="size.value()"
+    [class.extended]="extended.value()"
+    [class.lowered]="lowered.value()"
+  >
+    @if (loading.value() === 'loading') {
+      <md-loading-indicator />
+    }
+    @if (loading.value() === 'progress') {
+      <md-progress-indicator type="circular" />
+    }
+    <md-icon>home</md-icon>
+    Hello
+  </button>
+  <a
+    mdFab
+    href="#"
+    [selected]="selected.value()"
+    [class]="size.value()"
+    [class.extended]="extended.value()"
+    [class.lowered]="lowered.value()"
+  >
+    <md-icon>home</md-icon>
+    Hello</a
+  >
+</app-properties-content>

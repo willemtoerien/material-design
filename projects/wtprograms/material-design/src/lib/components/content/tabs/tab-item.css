@@ -1,0 +1,62 @@
+@layer components {
+  [mdTabItem] {
+    --tab-item-color: var(--color-on-surface-variant);
+
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: var(--tabs-tab-item-flex-direction);
+    flex-shrink: 0;
+    font: var(--tabs-tab-item-font);
+    letter-spacing: var(--tabs-tab-item-letter-spacing);
+    color: var(--tab-item-color);
+    outline: none;
+    gap: var(--tabs-tab-item-gap);
+    text-align: center;
+    cursor: pointer;
+    border: 0;
+    background-color: transparent;
+    padding-block: 0.25rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-xs);
+    transition: color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+
+    &:hover,
+    &:active {
+      color: var(--tab-item-color);
+    }
+
+    img,
+    svg {
+      max-height: 1.5rem;
+    }
+
+    md-icon {
+      --icon-size: 1.5;
+    }
+
+    md-badge {
+      margin-inline-start: -0.25rem;
+    }
+
+    &[selected='true'] {
+      --tab-item-color: var(--color-primary);
+    }
+
+    &[disabled] {
+      color: var(--color-disabled-text);
+      pointer-events: none;
+    }
+
+    .md-tab-item--contents {
+      display: inline-flex;
+      flex-direction: inherit;
+      justify-content: center;
+      align-items: center;
+      gap: inherit;
+    }
+  }
+}

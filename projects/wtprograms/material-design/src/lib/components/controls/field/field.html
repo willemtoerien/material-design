@@ -1,0 +1,32 @@
+<div #body class="md-field--body" (click)="bodyClick.emit($event)">
+  <div class="md-field--container"></div>
+  @if (label()) {
+    <span mdFieldLabel>{{ label() }}</span>
+  } @else {
+    <ng-content select="md-field-label" />
+  }
+  <ng-content select="[mdFieldLeading]" />
+  <div #content class="md-field--content">
+    <ng-content select="md-field-prefix" />
+    <ng-content select="md-field-control, [mdFieldControl]" />
+    <ng-content select="md-field-suffix" />
+  </div>
+  <ng-content select="[mdFieldTrailing]" />
+  <ng-content select="md-popover, md-menu" />
+
+  @if (variant() === 'filled') {
+    <md-tint />
+  }
+</div>
+<div class="md-field--footer">
+  @if ((touched() || dirty()) && firstError()) {
+    <md-validation-error [error]="firstError()" />
+  } @else {
+    @if (supportingText()) {
+      <span mdFieldSupportingText>{{ supportingText() }}</span>
+    } @else {
+      <ng-content select="md-field-supporting-text" />
+    }
+  }
+  <ng-content select="md-field-counter" />
+</div>

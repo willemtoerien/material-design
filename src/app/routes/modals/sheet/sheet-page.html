@@ -1,0 +1,37 @@
+<app-properties-content>
+  <app-select #dock [values]="['start', 'end', 'top', 'bottom']">Dock</app-select>
+  <app-toggle #required>Required</app-toggle>
+
+  <div class="inline-flex items-start gap-4 p-10">
+    <button mdButton (click)="sheet.open()">Open sheet</button>
+    <button mdButton (click)="navSheet.open()">Open navigation sheet</button>
+  </div>
+
+  <dialog mdSheet #sheet [dock]="dock.value() ?? 'start'" [required]="required.value()">
+    <md-sheet-headline>Sheet</md-sheet-headline>
+    <md-sheet-supporting-text>Docked to the {{ dock.value() ?? 'start' }}.</md-sheet-supporting-text>
+    <md-sheet-body>
+      Sheets are used for content that supplements the screen's primary UI region.
+    </md-sheet-body>
+    <md-sheet-actions>
+      <button mdButton mdSheetDismiss>Close</button>
+    </md-sheet-actions>
+  </dialog>
+
+  <dialog mdSheet #navSheet [dock]="dock.value() ?? 'start'" [required]="required.value()">
+    <md-navigation class="drawer-rail">
+      <button mdNavigationItem [selected]="true">
+        <md-icon>home</md-icon>
+        Home
+      </button>
+      <button mdNavigationItem>
+        <md-icon>search</md-icon>
+        Search
+      </button>
+      <button mdNavigationItem>
+        <md-icon>settings</md-icon>
+        Settings
+      </button>
+    </md-navigation>
+  </dialog>
+</app-properties-content>

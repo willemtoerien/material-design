@@ -1,0 +1,64 @@
+<md-field
+  [class.populated]="populated()"
+  [variant]="variant()"
+  [error]="invalid()"
+  [label]="label()"
+  [supportingText]="supportingText()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [dirty]="dirty()"
+  [required]="required()"
+  [showRequired]="showRequired()"
+  [disabled]="disabled()"
+>
+  <ng-content select="md-field-label" ngProjectAs="md-field-label" />
+  <ng-content select="[mdFieldLeading]" ngProjectAs="[mdFieldLeading]" />
+  <ng-content select="md-field-prefix" ngProjectAs="md-field-prefix" />
+  <ng-content select="md-field-suffix" ngProjectAs="md-field-suffix" />
+  <ng-content select="[mdFieldTrailing]" ngProjectAs="[mdFieldTrailing]" />
+  <ng-content select="md-field-supporting-text" ngProjectAs="md-field-supporting-text" />
+
+  @if (type() === 'textarea') {
+    <textarea
+      #input
+      mdFieldControl
+      [(ngModel)]="value"
+      [attr.maxlength]="maxLength() ?? null"
+      rows="1"
+      [attr.placeholder]="placeholder() ?? null"
+      [attr.disabled]="disabled() ? '' : null"
+    ></textarea>
+  } @else if (type() === 'number') {
+    <input
+      #input
+      mdFieldControl
+      mdNumeric
+      [type]="password() ? 'password' : 'text'"
+      [(ngModel)]="value"
+      [attr.placeholder]="placeholder() ?? null"
+      [attr.autocomplete]="autocomplete() ?? null"
+      [attr.disabled]="disabled() ? '' : null"
+      [min]="mdMin()"
+      [max]="mdMax()"
+      [allowEmpty]="allowEmpty()"
+      [step]="step()"
+    />
+  } @else {
+    <input
+      #input
+      mdFieldControl
+      [type]="password() ? 'password' : type()"
+      [(ngModel)]="value"
+      [attr.maxlength]="maxLength() ?? null"
+      [attr.placeholder]="placeholder() ?? null"
+      [attr.autocomplete]="autocomplete() ?? null"
+      [attr.disabled]="disabled() ? '' : null"
+    />
+  }
+
+  @if (counterText()) {
+    <md-field-counter>{{ counterText() }}</md-field-counter>
+  }
+</md-field>
+
+<ng-content select="md-menu" />

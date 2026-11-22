@@ -1,0 +1,18 @@
+@theme {
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-2xs: 0.1875rem;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-lgi: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-xli: 2rem;
+  --radius-2xl: 3rem;
+  --radius-full: 624.9375rem;
+}
+
+@utility rounded-inherit {
+  border-radius: inherit;
+}

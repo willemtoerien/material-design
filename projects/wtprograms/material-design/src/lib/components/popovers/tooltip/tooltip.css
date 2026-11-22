@@ -1,0 +1,46 @@
+@layer components {
+  md-tooltip {
+    display: contents;
+
+    hr {
+      border-color: var(--color-outline-variant);
+    }
+
+    md-popover {
+      padding-block: 0.25rem;
+      padding-inline: 0.5rem;
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-2);
+      background-color: var(--color-inverse-surface);
+      color: var(--color-inverse-on-surface);
+      overflow: hidden;
+      align-items: flex-start;
+      margin-top: 0.25rem;
+      gap: 0.25rem;
+      font: var(--font-shorthand-body-sm);
+      letter-spacing: var(--tracking-body-sm);
+    }
+
+    md-tooltip-headline {
+      font: var(--font-shorthand-title-sm);
+      letter-spacing: var(--tracking-title-sm);
+      color: var(--color-on-surface);
+    }
+
+    [mdButton] {
+      margin-inline-start: -0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    &.rich md-popover {
+      padding-block: 0.75rem 0.5rem;
+      padding-inline: 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-container);
+      color: var(--color-on-surface-variant);
+      max-width: 17.5rem;
+      font: var(--font-shorthand-body-md);
+      letter-spacing: var(--tracking-body-md);
+    }
+  }
+}

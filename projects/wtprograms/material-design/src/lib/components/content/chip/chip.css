@@ -1,0 +1,198 @@
+@layer components {
+  md-chip,
+  [mdChip] {
+    --chip-icon-size: 1.125;
+    --chip-icon-color: var(--color-primary);
+    --chip-background-color: transparent;
+    --chip-color: var(--color-on-surface-variant);
+    --chip-unselected-background-color: transparent;
+    --chip-unselected-color: var(--color-on-surface-variant);
+    --chip-selected-background-color: var(--color-secondary-container);
+    --chip-selected-color: var(--color-on-secondary-container);
+    --chip-box-shadow: none;
+    --chip-elevated-box-shadow: var(--shadow-1);
+    --chip-border-color: var(--color-outline-variant);
+    --chip-border-width: 0.0625rem;
+    --chip-border: var(--chip-border-width) solid var(--chip-border-color);
+    --chip-elevated-border: none;
+    --chip-disabled-background-color: transparent;
+
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    height: 2rem;
+    padding-inline: 1rem;
+    font: var(--font-shorthand-label-lg);
+    letter-spacing: var(--tracking-label-lg);
+    border-radius: var(--radius-sm);
+    background-color: var(--chip-background-color);
+    color: var(--chip-color);
+    outline: none;
+    border: var(--chip-border);
+    text-align: center;
+    box-shadow: var(--chip-box-shadow);
+    white-space: nowrap;
+    user-select: none;
+    overflow: hidden;
+    transition:
+      color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      background-color var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      box-shadow var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      opacity var(--duration-exp-fast-effects) var(--ease-exp-fast-effects),
+      border-radius var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      height var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial),
+      padding-inline var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+
+    &:is([mdChip]) {
+      justify-content: flex-start;
+      text-align: start;
+    }
+
+    img,
+    svg {
+      height: calc(var(--chip-icon-size) * 1rem);
+      width: calc(var(--chip-icon-size) * 1rem);
+    }
+
+    /* Leading graphic: 0.5rem edge inset per M3. The direct-child check keeps
+       the close button's own icon from triggering it. */
+    &:has(> md-icon, > img, > svg, > md-progress-indicator, > md-loading-indicator) {
+      padding-inline-start: 0.5rem;
+    }
+
+    &:has(> md-avatar) {
+      padding-inline-start: 0.1rem;
+    }
+
+    &:has(.md-chip--close) {
+      padding-inline-end: 0.25rem;
+    }
+
+    .md-chip--close {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      height: 1.5rem;
+      width: 1.5rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      color: var(--chip-color);
+      cursor: pointer;
+      outline: none;
+
+      md-icon {
+        --icon-size: var(--chip-icon-size);
+        color: inherit;
+      }
+    }
+
+    md-avatar {
+      --avatar-size: calc(var(--chip-icon-size) * 1.5rem);
+      --avatar-font: var(--font-shorthand-label-lg);
+      --avatar-letter-spacing: var(--tracking-label-lg);
+    }
+
+    > md-icon {
+      --icon-size: var(--chip-icon-size);
+      color: var(--chip-icon-color);
+    }
+
+    md-progress-indicator[type='circular'] {
+      --progress-indicator-circular-track-color: color-mix(
+        in srgb,
+        var(--chip-icon-color) 100%,
+        transparent 80%
+      );
+      --progress-indicator-circular-color: var(--chip-icon-color);
+      --progress-indicator-circular-size: calc(var(--chip-icon-size) * 1rem);
+
+      pointer-events: none;
+    }
+
+    md-loading-indicator {
+      --loading-indicator-size: calc(var(--chip-icon-size) * 1rem);
+      color: var(--chip-icon-color);
+
+      pointer-events: none;
+    }
+
+    &:has(md-loading-indicator, md-progress-indicator[type='circular']) {
+      pointer-events: none;
+      opacity: 0.7;
+
+      /* The indicator replaces the leading graphic; the close icon stays. */
+      > md-icon,
+      > img,
+      > svg,
+      > md-avatar {
+        display: none;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  md-chip:not([force-interactive]) {
+    > md-ripple,
+    > md-tint,
+    > md-focus-ring {
+      display: none;
+    }
+  }
+
+  md-chip[force-interactive],
+  [mdChip] {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover,
+    &:active {
+      color: var(--chip-color);
+    }
+
+    &:active {
+      border-radius: var(--radius-xs);
+    }
+  }
+
+  md-chip,
+  [mdChip] {
+    &.pill {
+      border-radius: 1rem;
+    }
+
+    &.elevated {
+      --chip-background-color: var(--color-surface-container-low);
+      --chip-unselected-background-color: var(--color-surface-container-low);
+      --chip-disabled-background-color: var(--color-disabled-background);
+      --chip-box-shadow: var(--chip-elevated-box-shadow);
+      --chip-border-width: 0;
+    }
+
+    &[selected='true'] {
+      --chip-background-color: var(--chip-selected-background-color);
+      --chip-color: var(--chip-selected-color);
+      --chip-border-width: 0;
+    }
+
+    &[selected='false'] {
+      --chip-background-color: var(--chip-unselected-background-color);
+      --chip-color: var(--chip-unselected-color);
+    }
+
+    &[disabled] {
+      --chip-background-color: var(--chip-disabled-background-color);
+      --chip-color: var(--color-disabled-text);
+      --chip-icon-color: var(--color-disabled-text);
+      box-shadow: none;
+    }
+  }
+}

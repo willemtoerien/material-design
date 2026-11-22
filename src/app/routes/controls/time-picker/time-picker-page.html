@@ -1,0 +1,18 @@
+<app-properties-content>
+  <app-select #variant [values]="['filled', 'outlined']">Variant</app-select>
+  <app-toggle #hour12 [value]="true">12 hour</app-toggle>
+  <app-toggle #disabled>Disabled</app-toggle>
+
+  <div class="inline-flex flex-col items-start gap-6 p-10">
+    <md-time-picker
+      class="w-80"
+      label="Time"
+      [variant]="variant.value() ?? 'filled'"
+      [hour12]="hour12.value()"
+      [(value)]="value"
+      [disabled]="disabled.value()"
+    ></md-time-picker>
+
+    <span>Value: {{ value() }}</span>
+  </div>
+</app-properties-content>

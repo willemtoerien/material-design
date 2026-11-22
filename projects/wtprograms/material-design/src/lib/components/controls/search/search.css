@@ -1,0 +1,176 @@
+@layer components {
+  md-search {
+    --search-padding-inline-start: 1.5rem;
+    --search-padding-inline-end: 1.5rem;
+    --search-border-bottom-radius: 1.75rem;
+    --search-open-border-bottom-radius: var(--radius-xs);
+    --search-background-color: var(--color-surface-container-high);
+    --search-border: none;
+    --search-height: 3.5rem;
+
+    position: relative;
+    height: var(--search-height);
+    background-color: var(--search-background-color);
+    border-start-start-radius: 1.75rem;
+    border-start-end-radius: 1.75rem;
+    border-end-start-radius: var(--search-border-bottom-radius);
+    border-end-end-radius: var(--search-border-bottom-radius);
+    color: var(--color-on-surface);
+    border: var(--search-border);
+    padding-inline: var(--search-padding-inline-start) var(--search-padding-inline-end);
+    gap: 1rem;
+    display: inline-flex;
+    font: var(--font-shorthand-body-lg);
+    letter-spacing: var(--tracking-body-lg);
+    align-items: center;
+    min-width: 15rem;
+    transition:
+      border-radius var(--duration-exp-default-effects) var(--ease-exp-default-effects),
+      box-shadow var(--duration-exp-default-effects) var(--ease-exp-default-effects);
+
+    [mdSearchLeading],
+    [mdSearchTrailing] {
+      &:is(svg, img) {
+        max-height: 1.5rem;
+      }
+
+      &:is(md-icon) {
+        --icon-size: 1.5;
+      }
+
+      &:is(md-avatar, [mdAvatar]) {
+        --avatar-size: 1.875rem;
+      }
+    }
+
+    &:has([mdSearchLeading]) {
+      --search-padding-inline-start: 1rem;
+
+      &:has([mdSearchLeading][mdIconButton]) {
+        --search-padding-inline-start: 0.625rem;
+
+        input {
+          margin-inline-start: -0.5rem;
+        }
+      }
+    }
+
+    &:has([mdSearchTrailing]) {
+      --search-padding-inline-end: 1rem;
+
+      &:has([mdSearchTrailing][mdIconButton]) {
+        --search-padding-inline-end: 0.625rem;
+      }
+    }
+
+    input {
+      height: 100%;
+      display: inline-flex;
+      appearance: none;
+      margin: 0;
+      padding: 0;
+      padding-inline: 0;
+      padding-block: 0;
+      border: 0;
+      outline: none;
+      background-color: transparent;
+      color: inherit;
+      caret-color: inherit;
+      overflow: hidden;
+      font-family: inherit;
+      font-weight: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      box-sizing: border-box;
+      field-sizing: content;
+      flex-grow: 1;
+
+      &::placeholder {
+        color: currentColor;
+        opacity: 1;
+      }
+
+      &::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      &::-webkit-search-decoration,
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+
+    md-popover {
+      padding-block: 0.25rem;
+      padding-inline: 0.25rem;
+      border-start-start-radius: var(--radius-xs);
+      border-start-end-radius: var(--radius-xs);
+      border-end-start-radius: var(--radius-md);
+      border-end-end-radius: var(--radius-md);
+      background-color: var(--color-surface-container);
+      color: var(--color-on-surface-variant);
+      box-shadow: var(--shadow-2);
+      max-height: 20rem;
+      margin-top: 0.25rem;
+      overflow-y: auto;
+    }
+
+    &:has(md-popover:is([state='opened'], [state='opening'])) {
+      --search-border-bottom-radius: var(--search-open-border-bottom-radius);
+      box-shadow: var(--shadow-2);
+    }
+
+    md-search-placeholder {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--_placeholder-start);
+      color: var(--color-on-surface-variant);
+      opacity: 1;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity var(--duration-exp-fast-effects) var(--ease-exp-fast-effects);
+    }
+
+    &[has-value] md-search-placeholder,
+    &:has(input:focus-visible) md-search-placeholder {
+      opacity: 0;
+    }
+
+    /* Full-screen view: the bar pins to the top of the viewport and the
+       suggestion view fills the rest of the screen. */
+    &[fullscreen] {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 1000;
+      border-radius: 0;
+      box-shadow: none;
+      min-width: 0;
+      /* !important beats consumer width utilities and the popover's UA/inline styles. */
+      width: auto !important;
+
+      md-popover {
+        position: fixed !important;
+        position-area: none !important;
+        inset: var(--search-height) 0 0 0 !important;
+        width: auto !important;
+        height: auto !important;
+        max-height: none !important;
+        margin-top: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  md-search {
+    &.outlined {
+      --search-border: 1px solid var(--color-outline-variant);
+      --search-background-color: transparent;
+    }
+  }
+}

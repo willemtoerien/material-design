@@ -1,0 +1,6 @@
+<div class="md-list-dismissible--background" aria-hidden="true" [style.width.px]="_pillWidth()">
+  <md-icon [style.opacity]="_iconVisible() ? 1 : 0">{{ icon() }}</md-icon>
+</div>
+<div class="md-list-dismissible--content" [style.translate]="_dx() + 'px'">
+  <ng-content />
+</div>

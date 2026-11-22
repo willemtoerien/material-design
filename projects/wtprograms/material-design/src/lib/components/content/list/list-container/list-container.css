@@ -1,0 +1,42 @@
+@layer components {
+  md-list-container {
+    color: var(--color-on-surface);
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+    background-color: var(--color-surface-container);
+    display: inline-flex;
+    flex-direction: column;
+
+    &:first-child {
+      border-start-start-radius: var(--radius-lg);
+      border-start-end-radius: var(--radius-lg);
+
+      > :is(md-list-item, [mdListItem]):nth-child(
+          1 of :is(md-list-item, [mdListItem], md-list-dismissible, md-list-expandable)
+        ),
+      > :is(md-list-dismissible, md-list-expandable):nth-child(
+          1 of :is(md-list-item, [mdListItem], md-list-dismissible, md-list-expandable)
+        )
+        :is(md-list-item, [mdListItem]) {
+        border-start-start-radius: var(--radius-md);
+        border-start-end-radius: var(--radius-md);
+      }
+    }
+
+    &:last-child {
+      border-end-start-radius: var(--radius-lg);
+      border-end-end-radius: var(--radius-lg);
+
+      > :is(md-list-item, [mdListItem]):nth-last-child(
+          1 of :is(md-list-item, [mdListItem], md-list-dismissible, md-list-expandable)
+        ),
+      > :is(md-list-dismissible, md-list-expandable):nth-last-child(
+          1 of :is(md-list-item, [mdListItem], md-list-dismissible, md-list-expandable)
+        )
+        :is(md-list-item, [mdListItem]) {
+        border-end-start-radius: var(--radius-md);
+        border-end-end-radius: var(--radius-md);
+      }
+    }
+  }
+}

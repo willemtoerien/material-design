@@ -1,0 +1,6 @@
+<ng-content select="md-list-item, a[mdListItem], button[mdListItem]" />
+<div class="md-list-expandable--content" [attr.inert]="expanded() ? null : ''">
+  <div class="md-list-expandable--body">
+    <ng-content />
+  </div>
+</div>

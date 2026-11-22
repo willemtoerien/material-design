@@ -1,0 +1,13 @@
+<div class="md-snackbar--container">
+  <div class="md-snackbar--text">
+    <ng-content />
+  </div>
+  <div class="md-snackbar--actions">
+    <ng-content select="[mdButton]" />
+    <ng-content select="[mdIconButton]" />
+  </div>
+</div>
+@if (interactive) {
+  <md-tint />
+  <md-ripple />
+}

@@ -1,0 +1,35 @@
+@layer components {
+  md-list-expandable {
+    display: flex;
+    flex-direction: column;
+
+    > :is(md-list-item, [mdListItem]) {
+      md-icon[mdListItemTrailing] {
+        transition: rotate var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+      }
+    }
+
+    .md-list-expandable--content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--duration-exp-fast-spatial) var(--ease-exp-fast-spatial);
+    }
+
+    .md-list-expandable--body {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    &[expanded] {
+      > :is(md-list-item, [mdListItem]) {
+        md-icon[mdListItemTrailing] {
+          rotate: 180deg;
+        }
+      }
+
+      .md-list-expandable--content {
+        grid-template-rows: 1fr;
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+@theme {
+  --leading-*: initial;
+  --leading-display-lg: 4rem;
+  --leading-display-md: 3.25rem;
+  --leading-display-sm: 2.75rem;
+  --leading-headline-lg: 2.5rem;
+  --leading-headline-md: 2.25rem;
+  --leading-headline-sm: 1.5rem;
+  --leading-title-lg: 1.75rem;
+  --leading-title-md: 1.5rem;
+  --leading-title-sm: 1.25rem;
+  --leading-body-lg: 1.5rem;
+  --leading-body-md: 1.25rem;
+  --leading-body-sm: 1rem;
+  --leading-label-lg: 1.25rem;
+  --leading-label-md: 1rem;
+  --leading-label-sm: 1rem;
+}

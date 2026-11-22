@@ -1,0 +1,41 @@
+<ng-content select="[mdSearchLeading]" />
+<input
+  #inputElement
+  type="search"
+  class="md-search--input"
+  [value]="value()"
+  (input)="_onInput(inputElement.value)"
+  [attr.placeholder]="placeholder() ?? null"
+  [attr.aria-label]="placeholder() ?? _translations.general.search()"
+  [attr.aria-expanded]="_expanded()"
+/>
+<ng-content select="md-search-placeholder" />
+<ng-content select="[mdSearchTrailing]" />
+@if (hasClearButton() && value()) {
+  <button
+    mdIconButton
+    mdSearchTrailing
+    type="button"
+    [attr.aria-label]="_translations.general.clear()"
+    (click)="clear()"
+  >
+    close
+  </button>
+}
+@if (hasFullscreenButton()) {
+  <button
+    mdIconButton
+    mdSearchTrailing
+    type="button"
+    [attr.aria-label]="
+      fullscreen() ? _translations.general.exitFullscreen() : _translations.general.fullscreen()
+    "
+    (click)="toggleFullscreen()"
+  >
+    {{ fullscreen() ? 'fullscreen_exit' : 'fullscreen' }}
+  </button>
+}
+<md-popover [for]="inputElement" [positionFor]="hostElement" [useAnchorWidth]="!_fullscreenView()">
+  <ng-content />
+</md-popover>
+<md-tint />

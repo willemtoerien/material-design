@@ -1,0 +1,18 @@
+@theme {
+  --tracking-*: initial;
+  --tracking-display-lg: -0.015625rem;
+  --tracking-display-md: 0rem;
+  --tracking-display-sm: 0rem;
+  --tracking-headline-lg: 0rem;
+  --tracking-headline-md: 0rem;
+  --tracking-headline-sm: 0rem;
+  --tracking-title-lg: 0rem;
+  --tracking-title-md: 0.009375rem;
+  --tracking-title-sm: 0.00625rem;
+  --tracking-body-lg: 0.03125rem;
+  --tracking-body-md: 0.015625rem;
+  --tracking-body-sm: 0.025rem;
+  --tracking-label-lg: 0.00625rem;
+  --tracking-label-md: 0.03125rem;
+  --tracking-label-sm: 0.03125rem;
+}

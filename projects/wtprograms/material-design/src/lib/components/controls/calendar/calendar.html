@@ -1,0 +1,31 @@
+<div class="md-calendar--days">
+  @for (dayName of dayNames(); track $index) {
+    <div class="md-calendar--day-container">
+      <div class="md-calendar--day-name">{{ dayName }}</div>
+    </div>
+  }
+</div>
+<div class="md-calendar--days">
+  @for (day of calendarDays(); track $index) {
+    <div
+      class="md-calendar--day-container"
+      [class.md-calendar--range-selected]="isInValueRange(day.date)"
+      [class.md-calendar--range-start]="isStartOrEnd(day.date, 0)"
+      [class.md-calendar--range-end]="isStartOrEnd(day.date, 1)"
+    >
+      <button
+        mdIconButton
+        type="button"
+        [class.filled]="isDateSelected(day.date)"
+        [selected]="isDateSelected(day.date) ? true : undefined"
+        [class.md-calendar--today]="areEqual(today, day.date)"
+        [class.md-calendar--not-current]="day.position !== 'current'"
+        [class.md-calendar--not-in-range]="!isInRange(day.date)"
+        (click)="select(day.date)"
+        [disabled]="disabled()"
+      >
+        {{ day.day }}
+      </button>
+    </div>
+  }
+</div>
