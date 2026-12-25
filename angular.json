@@ -92,7 +92,10 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
+          "options": {
+            "outputPath": "dist/wtprograms/material-design"
+          },
           "configurations": {
             "production": {
               "tsConfig": "projects/wtprograms/material-design/tsconfig.lib.prod.json"
